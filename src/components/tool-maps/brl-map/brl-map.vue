@@ -16,7 +16,10 @@
       <mgl-navigation-control position="bottom-right" />
       <map-raster-opacity-control v-if="activeLayers.length" :layers="activeLayers" />
 
-      <map-waterways-layer before="gl-draw-polygon-fill-inactive.cold" />
+      <raster-layer
+        :layer="waterwaysReferenceLayer"
+        before="gl-draw-polygon-fill-inactive.cold"
+      />
 
       <!-- System layers -->
         <raster-layer
@@ -65,14 +68,12 @@
   import RasterLayer from '@/components/map-components/raster-layer';
   import MapLevels from '@/components/map-components/map-levels.vue';
   import MapLayerInfo from '@/components/map-components/map-layer-info';
-  import MapWaterwaysLayer from '@/components/map-components/map-waterways-layer';
   
   import wms from '@/lib/mapbox/layers/wms';
-  import { generateWmsLayer } from '@/lib/project-layers';
+  import { generateWmsLayer, waterwaysReferenceLayer } from '@/lib/project-layers';
 
   export default {
     components: {
-      MapWaterwaysLayer,
       MapLevels,
       MapSelectTool,
       MapLayerInfo,
@@ -88,6 +89,7 @@
       return {
         mapZoom: 6.5,
         mapCenter: [ 5.2913, 52.1326 ],
+        waterwaysReferenceLayer,
         waterWaysUrl: `${ process.env.VUE_APP_GEOSERVER_BASE_URL }/vaarwegvakken/wms`,
         waterSystemsUrl: `${ process.env.VUE_APP_GEOSERVER_BASE_URL }/basisdata/wms`,
         waterWaysLayerId: 'nwb_vaarwegen:vaarwegvakken',
