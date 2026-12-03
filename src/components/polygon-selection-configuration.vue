@@ -125,6 +125,7 @@
       ...mapGetters('mapbox', [ 'features', 'loadingWmsLayers', 'wmsLayers' ]),
       ...mapGetters('selections', [ 'selections' ]),
       estimatedCells() {
+        // Only the first selection is sent to the backend for now.
         const selections = this.selections.slice(0, 1);
         return estimatePolygonCells(selections, selections.map(() => this.extent), DEFAULT_RESOLUTION);
       },

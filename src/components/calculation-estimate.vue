@@ -2,10 +2,10 @@
   <v-alert
     dense
     outlined
-    :type="cells === null || cells > limit ? 'error' : 'info'"
+    :type="cells !== null && cells > limit ? 'error' : 'info'"
   >
     <template v-if="cells === null">
-      De schatting van het aantal cellen is niet beschikbaar. Controleer het modelgebied en de rekenresolutie.
+      Er is nog geen schatting van het aantal cellen beschikbaar. Vul het modelgebied en de rekenresolutie in.
     </template>
     <template v-else>
       Geschat aantal horizontale cellen: {{ Math.ceil(cells).toLocaleString('nl-NL') }}
