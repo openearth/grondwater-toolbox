@@ -58,10 +58,11 @@ After installing dependencies using `yarn install` the following scripts are ava
 Main configuration of the order of the tools is in public\data\available-configs.json
 
 All four tools display the transparent WMS reference layer `vaarwegvakken:bnd_l2_d_ln`
-from `https://basisrivierbodemligging.openearth.nl/geoserver/wms`.
-The shared `map-waterways-layer` component uses the existing raster layer and WMS
-helpers. The layer remains above calculation and system layers and below drawing
-layers; it is not included in calculation exports or result opacity controls.
+from `${VUE_APP_GEOSERVER_BASE_URL}/wms`. It is defined once as
+`waterwaysReferenceLayer` in `src/lib/project-layers.js` and rendered with the
+existing `raster-layer` component. The layer remains above calculation and system
+layers and below drawing layers; it is not included in calculation exports or
+result opacity controls.
 
 ## License
 

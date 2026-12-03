@@ -15,7 +15,10 @@
         <mgl-navigation-control position="bottom-right" />
         <map-raster-opacity-control v-if="activeLayers.length" :layers="activeLayers" />
 
-        <map-waterways-layer before="gl-draw-polygon-fill-inactive.cold" />
+        <raster-layer
+          :layer="waterwaysReferenceLayer"
+          before="gl-draw-polygon-fill-inactive.cold"
+        />
   
         <!-- Show calculation layers when available -->
         <template v-if="activeLayers.length">
@@ -56,12 +59,11 @@
   import MapSelectTool from '@/components/map-components/map-select-tool';
   import RasterLayer from '@/components/map-components/raster-layer';
   import MapLayerInfo from '@/components/map-components/map-layer-info';
-  import MapWaterwaysLayer from '@/components/map-components/map-waterways-layer';
+  import { waterwaysReferenceLayer } from '@/lib/project-layers';
   
   
   export default {
     components: {
-      MapWaterwaysLayer,
       MapSelectTool,
       MapLayerInfo,
       MapLegend,
@@ -76,6 +78,7 @@
       return {
         mapZoom: 6.5,
         mapCenter: [ 5.2913, 52.1326 ],
+        waterwaysReferenceLayer,
       };
     },
     computed: {
