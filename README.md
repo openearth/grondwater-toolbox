@@ -71,8 +71,6 @@ approximately to metres. Excavation currently submits only its first selection.
 Drainage uses the finest selected resolution; the other polygon tools use 250 m.
 These are frontend estimates, not the backend's exact grid or a runtime prediction.
 
-Run the focused estimate tests with `node tests\calculation-estimate.test.js`.
-
 ## License
 
 [GNU General Public License v3.0](license) (GNU GPLv3) © [Deltares](https://www.deltares.nl) and [De Voorhoede](https://www.voorhoede.nl)
