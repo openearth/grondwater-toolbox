@@ -19,7 +19,7 @@
             label="Grootte modelgebied (in m rondom locatie)"
             v-model="area"
             min="0"
-            :rules="[rules.required, rules.notZero]"
+            :rules="[rules.required, rules.notZero, rules.minExtent]"
           />
         </v-col>
       </v-row>
@@ -91,6 +91,8 @@
         rules: {
           required: (value) => !!value || 'Benodigd.',
           notZero: (value) => value !== '0' || 'Waarde mag niet 0 zijn.',
+          minExtent: (value) =>
+            parseFloat(value) >= 500 || 'Een grootte van minimaal 500 meter is vereist.',
         },
         valid: false,
         maxEstimatedCells: MAX_ESTIMATED_CELLS,

@@ -10,8 +10,7 @@
               label="Grootte modelgebied (in m rondom de getekende polygoon)"
               :rules="[
               rules.requiredSizeModel,
-              rules.minBufferSizeModel,
-              rules.maxBuffer
+              rules.minBufferSizeModel
             ]"
           />
         </v-col>
@@ -109,9 +108,6 @@
           requiredAmount: value => !!value || 'Benodigd.',
           minResAmount: value =>
             value > 0 || 'Een minimum van 1 dag is vereist.',
-          maxBuffer: value =>
-            parseFloat(value) <= 25000 ||
-            'De grootte mag niet groter zijn dan 25.000 meter.',
         },
       };
     },
