@@ -45,3 +45,12 @@ There is no test script or test suite configured. Before starting the app, copy 
 Run the relevant lint/build commands for code changes. There is no configured test suite.
 
 Update the architecture or workflow docs when a change materially changes the behavior they describe. Keep detailed explanations in the docs and the instructions here concise and actionable.
+
+## Migration
+
+This app is being rebuilt with Vue 3, Vuetify 4, Pinia and Vite on the `vue3-rewrite` branch (#110). `master` stays the live old app until the switch (#125).
+
+- Checklist of what the app must do: `docs/migration/checklist.md`
+- Saved results of the old app (baseline): `docs/migration/results/`
+- Decisions, deviations and open problems: `docs/migration/log.md`
+- Stack choices: #100
