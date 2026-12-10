@@ -1,6 +1,6 @@
 # Checklist: what Grondwater Toolbox must do
 
-**Status:** DRAFT, written from reading the current app (master). To be corrected and completed together with the project owner (#101).
+**Status:**  
 
 Use this list on the **old app** to record how it behaves today, and again on the **new app** to confirm it does the same. Tick a box only when it works. Write down anything that differs.
 
@@ -34,7 +34,7 @@ Use this list on the **old app** to record how it behaves today, and again on th
 - [ ] "Vorige" goes back one step; going back to the introduction clears the earlier work
 
 ### Map (all tools)
-- [ ] Map opens centred on the Netherlands
+- [ ] Map opens on the Netherlands: centre longitude 5.2913, latitude 52.1326, zoom 6.5, background "Mapbox Streets" (`streets-v11`)
 - [ ] Search box (top right) finds a place and moves the map there
 - [ ] Zoom buttons work (bottom right)
 - [ ] The waterways reference layer is visible and stays above the result layers and below the drawn shapes
@@ -44,7 +44,7 @@ Use this list on the **old app** to record how it behaves today, and again on th
 
 ### Reset
 - [ ] The refresh icon ("Resetten") asks "Weet u zeker dat u opnieuw wilt beginnen?"
-- [ ] Confirming clears the selection and results, moves the map back to the Netherlands and returns to the introduction. Cancelling changes nothing
+- [ ] Confirming clears the selection and results, moves the map back to the same start view (5.2913, 52.1326, zoom 6.5) and returns to the introduction. Cancelling changes nothing
 
 ---
 
