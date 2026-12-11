@@ -89,7 +89,7 @@ Use this list on the **old app** to record how it behaves today, and again on th
 - [ ] The polygon tool ("Teken een polygoon") draws one or more polygons
 - [ ] Each polygon appears in a list as "Selectie #1", "Selectie #2", … with a spinner while loading
 - [ ] The pencil renames a selection (confirm with the check mark or Enter). The bin deletes it
-- [ ] The soil chart is shown for the selection `(?)`
+- [ ] The profile is shown for the position of the marker `(?)`
 
 **Step 2 – Configuratie** (one card per polygon; the card highlights the polygon when hovering)
 - [ ] "Grootte modelgebied (in m rondom de getekende polygoon)", starts at 1000, minimum 500
@@ -157,17 +157,17 @@ One example per tool. Use the same inputs on the old and new app, then compare. 
 
 | Tool | Area (place) | Inputs | Saved result |
 |---|---|---|---|
-| Abstraction | _to choose_ | amount 500, area 5000 m, resolution 250m, layer _to choose_ (about 400 cells) | _screenshot + value at pin_ |
-| Drainage | _to choose_ | one polygon, area 1000 m, resistance 10 d, depth 2.5 m-NAP, 250m, layer _to choose_ | _screenshot + total m3/dag_ |
-| BRL | _to choose_ | one polygon over a waterway, Hoofd ticked, stage +1 m, layer 1 | _screenshot + value at a point_ |
-| Dig | _to choose_ | one polygon, area 1000 m, depth 10 m | _screenshot + value at a point_ |
+| Abstraction | [5.807905723316793,52.23024888290581] | amount 500, area 5000 m, resolution 250m, layer 1 (about 400 cells) | abstraction.png + 	-0.07 |
+| Drainage | [[[4.833772422052164,52.0239802795879],[4.837152267042683,52.01847733413362],[4.839933597815275,52.01906232505971],[4.83641292595081,52.02465185256031],[4.833772422052164,52.0239802795879]]] | one polygon, area 1000 m, resistance 10 d, depth 2.5 m-NAP, 250m, layer 1 | drainage.png + total m3/dag_ |
+| BRL | [[[5.3412300897439025,51.82509246207019],[5.374566839977803,51.78199024278376],[5.423662781233617,51.80898080364665],[5.393962767388729,51.84793865352995],[5.3412300897439025,51.82509246207019]]] | one polygon over a waterway, Hoofd ticked, stage +1 m, layer 1 | brl + 0.60 |
+| Dig | [[[5.683034560125861,52.60889017988245],[5.677126622368775,52.6019137151801],[5.703274717254629,52.59852474563468],[5.705134623585764,52.60902305413933],[5.683034560125861,52.60889017988245]]] | one polygon, area 1000 m, depth 10 m | dig.png + -1.65 |
 
 ---
 
 ## H. Questions for the project owner
 
 1. Is anything missing that users do (for example sharing a link, printing or other tools in the top bar)?
-2. Which area and inputs should we use for the fixed examples? A small area keeps the calculation fast.
+2. Which area and inputs should we used for the fixed examples? A small area keeps the calculation fast.
 3. Are the allowed ranges for BRL and the limit of 25,000 cells final, or are they expected to change?
 4. Should "Dig" keep using only the first polygon?
 5. The home page, the legal text and the "Over" page: must the text stay exactly as it is?
