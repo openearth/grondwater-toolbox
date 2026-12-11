@@ -13,6 +13,20 @@ import 'vuetify/styles'
 // https://vuetifyjs.com/en/introduction/why-vuetify/#feature-guides
 export default createVuetify({
   theme: {
-    defaultTheme: 'system',
+    defaultTheme: 'deltares',
+    themes: {
+      deltares: {
+        dark: false,
+        colors: {
+          primary: '#008fc5',
+          secondary: '#ff6200',
+          accent: '#66bbdc',
+          error: '#de071c',
+          info: '#134fff',
+          success: '#028200',
+          warning: '#f79502',
+        },
+      },
+    },
   },
 })
