@@ -25,3 +25,5 @@ yarn-error.log*
 *.sln
 *.sw?
 error.log
+test-results
+playwright-report
