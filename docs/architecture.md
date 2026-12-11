@@ -1,5 +1,7 @@
 # Grondwater Toolbox — Component Architecture
 
+> **Describes the old Vue 2 / Vuex app on `master`.** The file paths below do not exist on this branch. This document is rewritten as the parts are moved to the new app (#118–#123).
+
 This document maps the frontend components, the Vuex stores, the `lib/` service
 layer, and the external services — showing **which component calls which** and
 **what data is fed between them**.

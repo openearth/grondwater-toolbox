@@ -1,18 +1,26 @@
 <template>
-  <home-layout v-if="$route.name === 'home'" />
-  <tool-layout v-else />
+  <v-app>
+    <v-app-bar color="primary">
+      <v-app-bar-title>Grondwater Toolbox</v-app-bar-title>
+    </v-app-bar>
+
+    <v-main>
+      <router-view />
+    </v-main>
+
+    <v-footer app class="d-flex align-center ga-6" color="white">
+      <img alt="Deltares" class="logo" src="@/assets/img/deltares-logo.png">
+      <img alt="Rijkswaterstaat" class="logo" src="@/assets/img/Rijkswaterstaat_logo.png">
+    </v-footer>
+  </v-app>
 </template>
 
-<script>
-  import HomeLayout from '@/layouts/home';
-  import ToolLayout from '@/layouts/tool';
-
-  export default {
-    components: {
-      HomeLayout,
-      ToolLayout,
-    },
-  };
+<script setup>
+  //
 </script>
 
-<style src="./components/app-core/index.css"></style>
+<style scoped>
+  .logo {
+    height: 48px;
+  }
+</style>

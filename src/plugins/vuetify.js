@@ -1,14 +1,32 @@
-import Vue from 'vue';
-import Vuetify from 'vuetify/lib';
-import themes from '@voorhoede/deltares-vuetify-theme';
+/**
+ * plugins/vuetify.ts
+ *
+ * Framework documentation: https://vuetifyjs.com`
+ */
 
-Vue.use(Vuetify);
+// Composables
+import { createVuetify } from 'vuetify'
+// Styles
+import '@mdi/font/css/materialdesignicons.css'
+import 'vuetify/styles'
 
-export default new Vuetify({
+// https://vuetifyjs.com/en/introduction/why-vuetify/#feature-guides
+export default createVuetify({
   theme: {
-    themes,
+    defaultTheme: 'deltares',
+    themes: {
+      deltares: {
+        dark: false,
+        colors: {
+          primary: '#008fc5',
+          secondary: '#ff6200',
+          accent: '#66bbdc',
+          error: '#de071c',
+          info: '#134fff',
+          success: '#028200',
+          warning: '#f79502',
+        },
+      },
+    },
   },
-  icons: {
-    iconfont: 'mdiSvg',
-  },
-});
+})
