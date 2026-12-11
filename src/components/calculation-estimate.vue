@@ -8,12 +8,11 @@
       Er is nog geen schatting van het aantal cellen beschikbaar. Vul het modelgebied en de rekenresolutie in.
     </template>
     <template v-else>
-      Geschat aantal horizontale cellen: {{ Math.ceil(cells).toLocaleString('nl-NL') }}
+      Het aantal rekencellen is {{ Math.ceil(cells).toLocaleString('nl-NL') }}
       (maximum: {{ limit.toLocaleString('nl-NL') }}).
       <template v-if="cells > limit">
-        Verklein het modelgebied of kies, indien mogelijk, een grotere rekenresolutie.
+        Verklein het modelgebied of kies een grotere rekenresolutie.
       </template>
-      Dit is een schatting; het werkelijke aantal cellen kan afwijken.
     </template>
   </v-alert>
 </template>
