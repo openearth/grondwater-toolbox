@@ -7,70 +7,45 @@
 ## Development
 
 The projects stack is comprised of:
-* [Vue](https://vuejs.org/) as application framework
+* [Vue 3](https://vuejs.org/) as application framework
 * [Vue Router](https://router.vuejs.org/) for routing
-* [Vuex](https://vuex.vuejs.org/) for state management
-* [Vuetify](https://vuetifyjs.com/) for styling
+* [Pinia](https://pinia.vuejs.org/) for state management
+* [Vuetify 4](https://vuetifyjs.com/) for styling
+* [Vite](https://vite.dev/) for development and building
 * [Mapbox](https://www.mapbox.com/) as the map solution
-* [vue-mapbox](https://soal.github.io/vue-mapbox/) as a Vue wrapper for Mapbox
 
 ### Getting started
 
 * Clone the repository.
 * Copy `.env.example` to `.env` and set the environment variables. Copy them from the [Netlify build configuration](https://app.netlify.com/sites/basisrivierbodemligging/settings/deploys#environment-variables) or ask your tech lead.
-* Run app in development mode (`yarn start`), see [scripts](#scripts).
+* Run app in development mode (`npm run dev`), see [scripts](#scripts).
 * Changes on master trigger a new build and deploy to the [live environment](https://basisrivierbodemligging.netlify.com).
 
 ### Running locally
 
-1. Install [Node.js](http://nodejs.org/) (recommended v12.11.0, see `.nvmrc`; on Windows use [nvm-windows](https://github.com/coreybutler/nvm-windows): `nvm install 12.11.0` and `nvm use 12.11.0`) and yarn (`npm i -g yarn`).
-2. Install dependencies: `yarn install` (add `--ignore-engines` if your Node version is newer than expected).
-3. Copy `.env.example` to `.env` and fill in the values (Mapbox token, geoserver URLs, waterways WMS). Without a valid Mapbox token the map will not load. Restart the server after changing `.env`.
-4. Start the dev server: `yarn start`.
-5. Open [`http://localhost:8080`](http://localhost:8080). Changes to the front end are reloaded automatically on save.
-
-> **Note:** this project is older than current Node versions. If `yarn start` fails with `Error: error:0308010C:digital envelope routines::unsupported` (Node 17 or newer), set `NODE_OPTIONS` to `--openssl-legacy-provider` in the same terminal before starting (or use Node 12.11.0 instead). The variable only lasts for that terminal session, so set it again in each new terminal:
-
-```powershell
-# PowerShell
-$env:NODE_OPTIONS="--openssl-legacy-provider"
-yarn start
-```
-
-```bash
-# bash/zsh
-NODE_OPTIONS=--openssl-legacy-provider yarn start
-```
+1. Install [Node.js](http://nodejs.org/) 26 (see `.nvmrc`; on Windows use [nvm-windows](https://github.com/coreybutler/nvm-windows): `nvm install 26` and `nvm use 26`).
+2. Install dependencies: `npm install`.
+3. Copy `.env.example` to `.env` and fill in the values (Mapbox token, geoserver URLs, WPS URLs). Without a valid Mapbox token the map will not load. Restart the server after changing `.env`.
+4. Start the dev server: `npm run dev`.
+5. Open [`http://localhost:3000`](http://localhost:3000). Changes to the front end are reloaded automatically on save.
 
 ### Scripts
 
-This project requires [Node.js](http://nodejs.org/) (recommended v12.11.0) and [yarn](https://yarnpkg.com/).
+This project requires [Node.js](http://nodejs.org/) 26 and npm.
 
-After installing dependencies using `yarn install` the following scripts are available:
+After installing dependencies using `npm install` the following scripts are available:
 
-`yarn ...` | Description
+`npm run ...` | Description
 ---|---
+`dev` | Serves app on [`http://localhost:3000`](http://localhost:3000) with hot reloading.
 `build` | Builds app for production to `dist/`.
-`serve` | Serves app on [`http://localhost:8080`](http://localhost:8080) with hot reloading.
-`start` | Short for `yarn serve`
+`preview` | Serves the production build locally.
+`lint` | Checks the code style.
+`lint:fix` | Checks the code style and fixes what it can.
 
-### Configuration
-Main configuration of the order of the tools is in public\data\available-configs.json
+### Migration
 
-All four tools display the transparent WMS reference layer `vaarwegvakken:bnd_l2_d_ln`
-from `${VUE_APP_GEOSERVER_BASE_URL}/wms`. It is defined once as
-`waterwaysReferenceLayer` in `src/lib/project-layers.js` and rendered with the
-existing `raster-layer` component. The layer remains above calculation and system
-layers and below drawing layers; it is not included in calculation exports or
-result opacity controls.
-
-The configuration screens estimate horizontal cell counts and disable calculations
-above 25,000 estimated cells. The abstraction estimate retains its existing
-`(model size / resolution)²` formula. Polygon estimates use the combined WGS84
-bounding boxes and configured buffers of the submitted selections, converted
-approximately to metres. Excavation currently submits only its first selection.
-Drainage uses the finest selected resolution; the other polygon tools use 250 m.
-These are frontend estimates, not the backend's exact grid or a runtime prediction.
+This app is being moved from Vue 2 to the stack above. What the app must do is in [`docs/migration/checklist.md`](docs/migration/checklist.md). The old app, including its configuration notes (tool definitions, the waterways reference layer, the 25,000-cell limit), is on the `master` branch.
 
 ## License
 

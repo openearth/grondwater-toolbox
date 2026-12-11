@@ -1,17 +1,23 @@
-import Vue from 'vue';
-import App from '@/App.vue';
-import vuetify from '@/plugins/vuetify';
-import 'mapbox-gl/dist/mapbox-gl.css';
-import store from '@/store';
-import router from '@/router';
+/**
+ * main.ts
+ *
+ * Bootstraps Vuetify and other plugins then mounts the App`
+ */
 
-import './main.css';
+// Composables
+import { createApp } from 'vue'
 
-Vue.config.productionTip = false;
+// Plugins
+import { registerPlugins } from '@/plugins'
 
-new Vue({
-  vuetify,
-  store,
-  router,
-  render: h => h(App),
-}).$mount('#app');
+// Components
+import App from './App.vue'
+
+// Styles
+import 'unfonts.css'
+
+const app = createApp(App)
+
+registerPlugins(app)
+
+app.mount('#app')

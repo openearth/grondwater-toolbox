@@ -1,14 +1,18 @@
-import Vue from 'vue';
-import Vuetify from 'vuetify/lib';
-import themes from '@voorhoede/deltares-vuetify-theme';
+/**
+ * plugins/vuetify.ts
+ *
+ * Framework documentation: https://vuetifyjs.com`
+ */
 
-Vue.use(Vuetify);
+// Composables
+import { createVuetify } from 'vuetify'
+// Styles
+import '@mdi/font/css/materialdesignicons.css'
+import 'vuetify/styles'
 
-export default new Vuetify({
+// https://vuetifyjs.com/en/introduction/why-vuetify/#feature-guides
+export default createVuetify({
   theme: {
-    themes,
+    defaultTheme: 'system',
   },
-  icons: {
-    iconfont: 'mdiSvg',
-  },
-});
+})
