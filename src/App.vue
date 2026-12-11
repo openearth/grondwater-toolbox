@@ -8,7 +8,7 @@
       <router-view />
     </v-main>
 
-    <v-footer class="d-flex align-center ga-6" color="white">
+    <v-footer app class="d-flex align-center ga-6" color="white">
       <img alt="Deltares" class="logo" src="@/assets/img/deltares-logo.png">
       <img alt="Rijkswaterstaat" class="logo" src="@/assets/img/Rijkswaterstaat_logo.png">
     </v-footer>

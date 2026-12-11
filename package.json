@@ -13,6 +13,8 @@
   "dependencies": {
     "@fontsource/roboto": "^5.3.1",
     "@mdi/font": "7.4.47",
+    "@studiometa/vue-mapbox-gl": "^2.7.2",
+    "mapbox-gl": "^3.37.0",
     "pinia": "^4.1.0",
     "vue": "^3.5.47",
     "vue-router": "^5.7.0",
