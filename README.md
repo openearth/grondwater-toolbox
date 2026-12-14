@@ -57,7 +57,7 @@ After installing dependencies using `yarn install` the following scripts are ava
 ### Configuration
 Main configuration of the order of the tools is in public\data\available-configs.json
 
-All four tools display the transparent WMS reference layer `vaarwegvakken:bnd_l2_d_ln`
+All four tools display the transparent WMS reference layer `basisdata:bnd_poly`
 from `${VUE_APP_GEOSERVER_BASE_URL}/wms`. It is defined once as
 `waterwaysReferenceLayer` in `src/lib/project-layers.js` and rendered with the
 existing `raster-layer` component. The layer remains above calculation and system

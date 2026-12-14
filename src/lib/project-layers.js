@@ -26,5 +26,5 @@ export const generateWmsLayer = ({ url, id, layer, style='', paint={} }) => {
 export const waterwaysReferenceLayer = generateWmsLayer({
   url: `${ process.env.VUE_APP_GEOSERVER_BASE_URL }/wms`,
   id: 'waterways-reference',
-  layer: 'vaarwegvakken:bnd_l2_d_ln',
+  layer: 'basisdata:bnd_poly',
 });
