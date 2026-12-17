@@ -40,7 +40,7 @@ See [`checklist.md`](checklist.md), with the fixed examples per tool.
 | `vue-echarts` 6, `echarts` 5 | chart | yes (newer versions) | keep, update |
 | `@voorhoede/deltares-vuetify-theme` | theme | no | replaced by our theme (done) |
 | `@mdi/js` | icons | yes | replace with `@mdi/font` icon names |
-| `axios` | requests | yes | open choice: `fetch` or `axios` |
+| `axios` | requests | yes | keep, update to `axios` 1; used only in `services/` |
 | `jszip`, `jszip-utils`, `file-saver` | export | not Vue-specific | keep `jszip` and `file-saver`; `jszip-utils` probably not needed (?) |
 | `@turf/bbox`, `@turf/helpers` | map maths | not Vue-specific | keep, update |
 | `query-string` | GeoServer addresses | not Vue-specific | replace with the browser's `URLSearchParams` |
@@ -53,6 +53,6 @@ See [`checklist.md`](checklist.md), with the fixed examples per tool.
 |---|---|---|
 | Map library | Mapbox | Already in use; drawing and search depend on it |
 | Language | JavaScript | Stack default; no TypeScript in the old app |
-| Requests |  | Decide before the first service is moved |
+| Requests | `axios` 1, used only in `services/` | All our other apps use `axios`, including the Vue 3 ones (LARE Viewer, Shoreline Monitor); it treats failed requests as errors by itself |
 | Markdown package |  | Decide with the terms dialog |
 | Order of moving | shared calculations and tool settings (#118), shared screens and map (#119), then Abstraction, Drainage, BRL, Dig (#120–#123) | Shared parts first, as the skill says; Abstraction is the first tool in the old app |
