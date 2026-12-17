@@ -10,7 +10,7 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | Project brief | done | #128 (merged) | yes |
 | Checklist decisions | done; checklist questions H1, H2, H4–H6 still open | #129 (merged) | partly |
 | Baseline results | partly: screenshots are in `docs/migration/`, not yet in `results/<tool>/`; Drainage has no value on purpose | | |
-| Shared calculations and tool settings (#118) | waiting for your check | | no |
+| Shared calculations and tool settings (#118) | waiting for your check | #130 | no |
 | Shared screens and map (#119) | not started | | |
 | Abstraction (#120) | not started | | |
 | Drainage (#121) | not started | | |
