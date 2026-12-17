@@ -78,6 +78,7 @@
     "toValue": true,
     "triggerRef": true,
     "unref": true,
+    "useAbstractionStore": true,
     "useAppStore": true,
     "useAttrs": true,
     "useCssModule": true,

@@ -8,11 +8,19 @@
 </template>
 
 <script setup>
+  import MarkerConfiguration from '@/components/abstraction/MarkerConfiguration.vue'
+  import MarkerNotification from '@/components/abstraction/MarkerNotification.vue'
+  import MarkerPlaced from '@/components/abstraction/MarkerPlaced.vue'
+  import SurfaceProfile from '@/components/abstraction/SurfaceProfile.vue'
   import SelectionList from '@/components/selection-list/SelectionList.vue'
 
   // Components named in the tool settings. The others come with their tool.
   const COMPONENT_MAP = {
+    'marker-configuration': MarkerConfiguration,
+    'marker-notification': MarkerNotification,
+    'marker-placed': MarkerPlaced,
     'selection-list': SelectionList,
+    'surface-profile': SurfaceProfile,
   }
 
   const toolStore = useToolStore()

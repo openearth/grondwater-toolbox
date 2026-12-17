@@ -18,6 +18,23 @@
         :before-id="settings.waterwaysBeforeId"
         :layer="waterwaysReferenceLayer"
       />
+
+      <!-- Result layers sit below the waterways layer. -->
+      <map-raster-layer
+        v-for="layer in mapStore.activeWmsLayers"
+        :key="layer.id"
+        :before-id="resultsBeforeId"
+        :layer="layer"
+        :opacity="opacity / 100"
+      />
+
+      <template v-if="mapStore.activeWmsLayers.length > 0">
+        <map-legend :layer="mapStore.activeWmsLayers[0].id" :url="mapStore.activeWmsLayers[0].baseUrl" />
+        <map-opacity-control v-model="opacity" />
+        <map-layer-info v-if="toolStore.currentStepNumber === 3" :layers="mapStore.activeWmsLayers" />
+      </template>
+
+      <map-fly-to />
     </app-map>
   </div>
 
@@ -48,6 +65,17 @@
 
   const showWaterways = Boolean(import.meta.env.VITE_GEOSERVER_BASE_URL)
   const settings = computed(() => MAP_SETTINGS[toolStore.config.map?.components?.[0]])
+  const resultsBeforeId = computed(() => showWaterways
+    ? `${waterwaysReferenceLayer.id}-layer`
+    : settings.value?.waterwaysBeforeId)
+  // Transparency slider in percent, for all result layers.
+  const opacity = ref(100)
+  // Like the old slider, it starts again at 100% once no result layer is shown.
+  watch(() => mapStore.activeWmsLayers.length === 0, isEmpty => {
+    if (isEmpty) {
+      opacity.value = 100
+    }
+  })
 
   // Abstraction: step 2 opens once a pin is placed.
   watch(() => mapStore.activeMarker, marker => {
