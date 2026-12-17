@@ -22,7 +22,7 @@ See [`checklist.md`](checklist.md), with the fixed examples per tool.
 
 ## Special parts
 - **Map drawing:** markers, polygons and lines with `@mapbox/mapbox-gl-draw`, with our own styles and a "static" mode (`lib/static-mode.js`) that disables the draw button.
-- **Size limit:** a calculation is blocked above an estimated number of cells (`lib/calculation-estimate.js`, `MAX_ESTIMATED_CELLS`). Whether the limit and the BRL ranges are final: (?).
+- **Size limit:** a calculation is blocked above 25,000 estimated cells (`lib/calculation-estimate.js`, `MAX_ESTIMATED_CELLS`). The limit is final. Whether the BRL ranges are final: (?).
 - **Soil profile:** `components/surface-profile/`, from WPS.
 - **Charts:** one line chart with `vue-echarts`.
 - **Export and loading:** results as a ZIP (`jszip`, `file-saver`); BRL can save and load a JSON file.
