@@ -2,6 +2,23 @@
 
 One line per decision, deviation or open problem. Newest at the bottom.
 
+## Progress
+
+| Part | Status | Pull request | Checked by developer |
+|---|---|---|---|
+| Set up the new app (theme, layout, map, checks) | done | #127 (merged) | yes |
+| Project brief | done | #128 (merged) | yes |
+| Checklist decisions | done; checklist questions H1, H2, H4–H6 still open | #129 (merged) | partly |
+| Baseline results | partly: screenshots are in `docs/migration/`, not yet in `results/<tool>/`; Drainage has no value on purpose | | |
+| Shared calculations and tool settings (#118) | waiting for your check | | no |
+| Shared screens and map (#119) | not started | | |
+| Abstraction (#120) | not started | | |
+| Drainage (#121) | not started | | |
+| BRL (#122) | not started | | |
+| Dig (#123) | not started | | |
+
+## Log
+
 | Date | Type | Note |
 |---|---|---|
 | 2026-12-10 | Decision | New app is built on the `vue3-rewrite` branch; `master` stays live until the switch (#125) |
@@ -13,3 +30,10 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | 2026-12-17 | Decision | Abstraction, Drainage, BRL and Dig keep calculating against `VUE_APP_WPS_TEST` (in the new app `VITE_WPS_TEST`), the same as the old app. Answers the question of 2026-12-10 |
 | 2026-12-17 | Decision | The limit of 25,000 estimated cells is final (checklist question H3). Whether the BRL ranges are final is still open |
 | 2026-12-17 | Decision | Drainage has no saved value in the baseline (checklist section G); it is compared by screenshot and behaviour only. The other tools keep their value checks |
+| 2026-12-17 | Decision | Tool settings move from `public/data/` (downloaded at run time) to `src/config/tools/` (built into the app). The JSON files are unchanged (see `brief.md`) |
+| 2026-12-17 | Decision | One WPS XML builder for all POST requests. A comparison script showed the same XML for Dig and BRL waterways as the old `lib/wps` |
+| 2026-12-17 | Deviation | Abstraction and Drainage requests no longer swallow errors (the old code only wrote them to the console); the service passes them on so the store can show them |
+| 2026-12-17 | Deviation | Dig and BRL waterways requests now also send `Accept: application/json`, like the other WPS POST requests |
+| 2026-12-17 | Deviation | `geoServerUrl` leaves out parameters that are `null` (the old `query-string` sent a bare `bbox` when no point or bounds were given); such a request was invalid either way |
+| 2026-12-17 | Problem | The soil profile request (`brl_wps_modelprofile`) gets a 500 server error from the production WPS (`VITE_WPS`); the same request works on `VITE_WPS_TEST`. The live old app has the same failure, so it is a server problem, not a migration difference. The soil profile cannot be compared until it is fixed |
+| 2026-12-17 | Problem | The Abstraction baseline value (-0.07) does not say where on the map it was read. Through the new services, the first layer gives -0.18 at the pin itself. Record the clicked point (or layer) in the baseline |

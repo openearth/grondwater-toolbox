@@ -22,8 +22,8 @@ There is no test suite yet. Before starting the app, copy `.env.example` to `.en
 
 ## Architecture and change boundaries
 
-- Folder layout: `src/pages` (one component per route), `src/components` (shared components, map wrappers in `src/components/map`), `src/stores` (Pinia setup stores), `src/services` (all calls to outside services), `src/composables`, `src/plugins`, `src/router`.
-- Tool definitions are configuration data, not code: each tool lists its steps, components and map. Adding a tool or a configured name means updating the definition and the place that resolves the name together.
+- Folder layout: `src/pages` (one component per route), `src/components` (shared components, map wrappers in `src/components/map`), `src/stores` (Pinia setup stores), `src/services` (all calls to outside services), `src/utils` (pure helpers: no Vue, no store, no requests), `src/config` (static settings), `src/composables`, `src/plugins`, `src/router`.
+- Tool definitions are configuration data, not code: each tool lists its steps, components and map, in `src/config/tools/<tool>.json`; `src/config/tools/index.js` lists the tools and resolves a name. Adding a tool or a configured name means updating the definition and the place that resolves the name together.
 - Keep calculation logic in stores. Components focus on rendering and user interaction; stores hold state and asynchronous operation status and errors.
 - Keep WPS and GeoServer request construction and response handling in `src/services`. Do not construct those requests directly in components or stores.
 - Only the files in `src/components/map` import the map library.

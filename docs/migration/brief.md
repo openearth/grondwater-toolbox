@@ -40,10 +40,10 @@ See [`checklist.md`](checklist.md), with the fixed examples per tool.
 | `vue-echarts` 6, `echarts` 5 | chart | yes (newer versions) | keep, update |
 | `@voorhoede/deltares-vuetify-theme` | theme | no | replaced by our theme (done) |
 | `@mdi/js` | icons | yes | replace with `@mdi/font` icon names |
-| `axios` | requests | yes | keep, update to `axios` 1; used only in `services/` |
+| `axios` | requests | yes | keep, update to `axios` 1; used only in `services/` (done) |
 | `jszip`, `jszip-utils`, `file-saver` | export | not Vue-specific | keep `jszip` and `file-saver`; `jszip-utils` probably not needed (?) |
-| `@turf/bbox`, `@turf/helpers` | map maths | not Vue-specific | keep, update |
-| `query-string` | GeoServer addresses | not Vue-specific | replace with the browser's `URLSearchParams` |
+| `@turf/bbox`, `@turf/helpers` | map maths | not Vue-specific | keep, update (`@turf/bbox` 7 done) |
+| `query-string` | GeoServer addresses | not Vue-specific | replace with the browser's `URLSearchParams` (done) |
 | `uuid` | ids for drawn shapes | not Vue-specific | replace with `crypto.randomUUID()` |
 | `html-loader`, `markdown-loader` | markdown texts | no (webpack) | `?raw` import plus a markdown package (open choice) |
 | `@vue/composition-api`, `core-js` | old helpers | not needed | drop |
@@ -55,4 +55,6 @@ See [`checklist.md`](checklist.md), with the fixed examples per tool.
 | Language | JavaScript | Stack default; no TypeScript in the old app |
 | Requests | `axios` 1, used only in `services/` | All our other apps use `axios`, including the Vue 3 ones (LARE Viewer, Shoreline Monitor); it treats failed requests as errors by itself |
 | Markdown package |  | Decide with the terms dialog |
+| Tool settings | `src/config/tools/<tool>.json`, built into the app instead of downloaded from `public/data/` | Nobody edits them on the server without a new build; no extra request or loading state |
+| WPS XML | one builder (`services/wps-template.js`, the old `lib/wps-template`); the old `lib/wps` calls (Dig, BRL waterways) send the same inputs through it | One place for the XML; the request content is the same |
 | Order of moving | shared calculations and tool settings (#118), shared screens and map (#119), then Abstraction, Drainage, BRL, Dig (#120–#123) | Shared parts first, as the skill says; Abstraction is the first tool in the old app |
