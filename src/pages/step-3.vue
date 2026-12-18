@@ -6,7 +6,7 @@
 
     <results-tree />
 
-    <template v-if="drainageStore.drainageSum !== null">
+    <template v-if="drainageStore.drainageSum">
       <v-divider class="my-6" />
 
       <p class="text-h6">

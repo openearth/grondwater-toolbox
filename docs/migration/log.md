@@ -61,9 +61,9 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | 2026-12-18 | Decision | The Drainage settings per area live in a `drainage` store; the card title is read from the area name instead of being copied |
 | 2026-12-18 | Deviation | Renaming an area in step 1 now also renames its Drainage card. The old rename sent `{ id, name }` while the drainage store read `selection`, so the card kept its first name |
 | 2026-12-18 | Deviation | A failed Drainage calculation shows a message and stays on step 2 with Berekenen usable again; the old app threw an error in the console and kept the button spinning |
-| 2026-12-18 | Deviation | "Totaal drainage veranderingen" is also shown when the total is 0 (as `0.00`); the old app hid it for 0 |
+| 2026-12-18 | Decision | "Totaal drainage veranderingen" stays hidden when the total is 0 or missing, as in the old app (asked and agreed) |
 | 2026-12-18 | Deviation | Step 2 zooms to the drawn areas; the old app zoomed to the waterways found within 100 m of them, so the old view is a little wider |
-| 2026-12-18 | Note | Drainage checked with the baseline polygon and inputs (checklist G) against the test WPS: step 3 looks like `results/drainage/step-3.png` (no visible change on layer 1), total `0.00 (m3/dag)`, map value 0.00, 64 result layers, `layers.zip` 6.4 MB; going back keeps the settings, deleting the area removes them; no console errors |
+| 2026-12-18 | Note | Drainage checked with the baseline polygon and inputs (checklist G) against the test WPS: step 3 looks like `results/drainage/step-3.png` (no visible change on layer 1), total 0 (so not shown), map value 0.00, 64 result layers, `layers.zip` 6.4 MB; going back keeps the settings, deleting the area removes them; no console errors |
 | 2026-12-18 | Decision | Added Vitest unit tests (`npm run test:unit`) for the WPS services, GeoServer helpers and cell estimator added in #130, mocking `axios` and stubbing env vars; no live server is used. Added as a CI check in `check.yml` |
 | 2026-12-21 | Decision | Text fields and selects default to `variant: 'underlined'` with `color: 'primary'` in `src/plugins/vuetify.js`, so forms look like the old app (plain underlined fields, blue label on focus) instead of the Vuetify 3/4 grey filled default. Set globally, so no form needs its own variant |
 
