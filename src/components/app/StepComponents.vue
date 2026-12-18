@@ -13,6 +13,7 @@
   import MarkerPlaced from '@/components/abstraction/MarkerPlaced.vue'
   import SurfaceProfile from '@/components/abstraction/SurfaceProfile.vue'
   import SelectionConfiguration from '@/components/brl/SelectionConfiguration.vue'
+  import PolygonSelectionConfiguration from '@/components/dig/PolygonSelectionConfiguration.vue'
   import PolygonDrainageSelectionConfiguration from '@/components/drainage/PolygonDrainageSelectionConfiguration.vue'
   import SelectionList from '@/components/selection-list/SelectionList.vue'
 
@@ -22,6 +23,7 @@
     'marker-notification': MarkerNotification,
     'marker-placed': MarkerPlaced,
     'polygon-drainage-selection-configuration': PolygonDrainageSelectionConfiguration,
+    'polygon-selection-configuration': PolygonSelectionConfiguration,
     'selection-configuration': SelectionConfiguration,
     'selection-list': SelectionList,
     'surface-profile': SurfaceProfile,
