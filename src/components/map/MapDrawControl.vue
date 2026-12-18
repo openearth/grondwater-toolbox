@@ -70,11 +70,23 @@
 
   watch(() => mapStore.drawMode, mode => draw.changeMode(mode))
 
-  // Remove areas from the map when their selection is deleted.
+  // Keep the areas on the map in line with the selections: remove deleted ones and
+  // add ones that come from elsewhere (an imported file).
   watch(() => selectionsStore.selections.map(selection => selection.id), ids => {
-    for (const { id } of draw.getAll().features) {
+    const drawnIds = new Set(draw.getAll().features.map(feature => feature.id))
+    for (const id of drawnIds) {
       if (!ids.includes(id)) {
         draw.delete(id)
+      }
+    }
+    for (const selection of selectionsStore.selections) {
+      if (!drawnIds.has(selection.id)) {
+        draw.add({
+          type: 'Feature',
+          id: selection.id,
+          properties: selection.properties ?? {},
+          geometry: selection.geometry,
+        })
       }
     }
   })

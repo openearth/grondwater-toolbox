@@ -81,6 +81,7 @@
     "useAbstractionStore": true,
     "useAppStore": true,
     "useAttrs": true,
+    "useBrlStore": true,
     "useCssModule": true,
     "useCssVars": true,
     "useDrainageStore": true,

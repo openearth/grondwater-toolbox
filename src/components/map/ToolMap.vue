@@ -19,6 +19,8 @@
         :layer="waterwaysReferenceLayer"
       />
 
+      <map-water-systems v-if="settings.waterSystems" :before-id="resultsBeforeId" />
+
       <!-- Result layers sit below the waterways layer. -->
       <map-raster-layer
         v-for="layer in mapStore.activeWmsLayers"
@@ -58,7 +60,7 @@
   const MAP_SETTINGS = {
     'abstraction-map': { tools: ['marker'], highlightedTool: 'marker', unlockWithMarker: true },
     'drainage-map': polygonMap,
-    'brl-map': polygonMap,
+    'brl-map': { ...polygonMap, waterSystems: true },
     'dig-map': polygonMap,
   }
 
@@ -94,6 +96,7 @@
 
 <style>
   .tool-maps {
+    position: relative;
     width: 100%;
     height: 100%;
     transition: opacity .3s ease-in-out, filter .3s ease-in-out;

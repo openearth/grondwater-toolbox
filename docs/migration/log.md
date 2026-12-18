@@ -64,3 +64,18 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | 2026-12-18 | Decision | "Totaal drainage veranderingen" stays hidden when the total is 0 or missing, as in the old app (asked and agreed) |
 | 2026-12-18 | Deviation | Step 2 zooms to the drawn areas; the old app zoomed to the waterways found within 100 m of them, so the old view is a little wider |
 | 2026-12-18 | Note | Drainage checked with the baseline polygon and inputs (checklist G) against the test WPS: step 3 looks like `results/drainage/step-3.png` (no visible change on layer 1), total 0 (so not shown), map value 0.00, 64 result layers, `layers.zip` 6.4 MB; going back keeps the settings, deleting the area removes them; no console errors |
+| 2026-12-18 | Decision | BRL: a difference outside the range of its water system and measure shows an orange warning only; Berekenen stays usable, as in the old app (asked and agreed) |
+| 2026-12-18 | Decision | BRL: every water system's difference is sent, ticked or not, and the chosen layer (Laag) is never sent, as in the old app (asked and agreed) |
+| 2026-12-18 | Decision | BRL: the tooltip and range texts are copied exactly from the old app, including the swapped Waterpeil/Rivierbodem texts and "meter" for Weerstand (asked and agreed) |
+| 2026-12-18 | Decision | BRL: "Selectie importeren" reads both the current file (`{ selections: [...] }`) and the old file (`{ selections: { selections: [...] }, mapbox }`) (asked and agreed) |
+| 2026-12-18 | Deviation | BRL import works again. Since 2022 the old save wrote `selections: [...]` while load read `selections.selections`, and the step 1 guard wiped the loaded selections. A file that cannot be read now shows a message |
+| 2026-12-18 | Deviation | The BRL save file holds only `{ selections }`; the old app also saved the whole map state, which load never used |
+| 2026-12-18 | Deviation | BRL import zooms to the areas straight away; the old app waited for the waterways |
+| 2026-12-18 | Deviation | BRL Berekenen waits until the waterways of every area are loaded; the old app crashed if one was missing. A failed calculation shows a message instead of a spinner that never ends |
+| 2026-12-18 | Deviation | The BRL "Rekengebied" (extent) is kept between steps until the introduction; the old app reset it to 1000 each time step 2 opened |
+| 2026-12-18 | Deviation | BRL "Selectie opslaan" is shown in step 3 only, as in the tool configuration; the checklist also mentions step 1 |
+| 2026-12-18 | Deviation | BRL step 2: hovering a card highlights the area on the map (the same fix as Drainage; broken in the old app) |
+| 2026-12-18 | Problem | Found in the map step (#131): the map boxes (legend, transparency slider) were placed against the page and hidden under the sidebar, because `.tool-maps` was not `position: relative`. Fixed in the BRL pull request; the legend and slider now show |
+| 2026-12-18 | Note | BRL checked with the baseline polygon and inputs (checklist G) against the test WPS: the request is the same as the old app's, step 3 looks like `results/brl/step-3.png`, the map value "verschil grondwaterstand laag 1" is 0.60 (the baseline), 64 result layers; saving, importing the current and the old file, and reset work; no console errors |
+| 2026-12-18 | Question | BRL: should the layer choice (Laag) and the checkbox change the request? Now they do nothing, as in the old app |
+| 2026-12-18 | Question | BRL: should the swapped Waterpeil/Rivierbodem tooltips (and "meter" for Weerstand) be corrected? |
