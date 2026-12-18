@@ -12,7 +12,7 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | Baseline results | partly: step 3 screenshots are in `results/<tool>/step-3.png`; Drainage has no value on purpose; the Abstraction clicked point is missing | | |
 | Shared calculations and tool settings (#118) | waiting for your check | #130 | no |
 | Shared screens and map (#119) | waiting for your check | #131 | no |
-| Abstraction (#120) | waiting for your check; result layers, map values and export not checked yet (GeoServer unreachable, see log) | #133 | no |
+| Abstraction (#120) | waiting for your check | #133 | no |
 | Drainage (#121) | not started | | |
 | BRL (#122) | not started | | |
 | Dig (#123) | not started | | |
@@ -56,5 +56,6 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | 2026-12-17 | Deviation | A failed Abstraction calculation shows a message and stays on step 2; the old app only wrote the error to the console |
 | 2026-12-17 | Deviation | The map popup shows an empty value for a layer that fails; the old code threw an error (`toFixed` of nothing) and showed no popup |
 | 2026-12-17 | Problem | The GeoServer host (`VITE_GEOSERVER_BASE_URL`, also used in the layer addresses the WPS returns) does not exist in DNS at the moment (`ERR_NAME_NOT_RESOLVED`, also with public DNS). Result layers, legend, map values and "Lagen exporteren" cannot load in the old or the new app until it is back. Calculation, results tree, transparency slider and "Selectie opslaan" were checked; the map values and the export still need checking |
+| 2026-12-18 | Note | GeoServer is back. Abstraction checked at the baseline point with the test WPS: the result layer looks like `results/abstraction/step-3.png`; clicking the pin shows -0.18 for "verschil grondwaterstand laag 1" (the baseline -0.07 has no clicked point, see 2026-12-17); `layers.zip` holds one `.tiff` per layer (64 result layers and `AHN_F250_M`); no console errors |
 | 2026-12-18 | Decision | Added Vitest unit tests (`npm run test:unit`) for the WPS services, GeoServer helpers and cell estimator added in #130, mocking `axios` and stubbing env vars; no live server is used. Added as a CI check in `check.yml` |
 
