@@ -36,3 +36,13 @@ test('drainage step 1 asks for a polygon and keeps step 2 locked', async ({ page
   await expect(page.getByRole('link', { name: 'Volgende' })).toHaveClass(/v-btn--disabled/)
   await expect(page.getByTitle('Resetten')).toHaveCount(0)
 })
+
+test('brl step 1 has the import and reset buttons', async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: 'gtb_tac_accepted', value: 'true', url: baseURL }])
+  await page.goto('/tools/brl')
+  await page.getByRole('link', { name: 'Volgende' }).click()
+  await expect(page).toHaveURL(/\/tools\/brl\/step-1$/)
+  await expect(page.getByTitle('Selectie importeren')).toHaveCount(1)
+  await expect(page.getByTitle('Resetten')).toHaveCount(1)
+  await expect(page.getByTitle('Selectie opslaan')).toHaveCount(0)
+})

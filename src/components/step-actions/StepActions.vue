@@ -6,14 +6,20 @@
 
 <script setup>
   import AbstractionSave from '@/components/step-actions/AbstractionSave.vue'
+  import BrlLoad from '@/components/step-actions/BrlLoad.vue'
+  import BrlSave from '@/components/step-actions/BrlSave.vue'
   import ResetAction from '@/components/step-actions/ResetAction.vue'
 
   // Top bar buttons named in `actions` of each step in the tool settings.
-  // BRL adds its own save and load buttons.
   const COMPONENT_MAP = {
     abstraction: {
       reset: ResetAction,
       save: AbstractionSave,
+    },
+    brl: {
+      load: BrlLoad,
+      reset: ResetAction,
+      save: BrlSave,
     },
   }
 
