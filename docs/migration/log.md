@@ -15,7 +15,7 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | Abstraction (#120) | waiting for your check | #133 | no |
 | Drainage (#121) | waiting for your check | #134 | no |
 | BRL (#122) | waiting for your check | #135 | no |
-| Dig (#123) | not started | | |
+| Dig (#123) | waiting for your check | #136 | no |
 
 ## Log
 
@@ -81,3 +81,10 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | 2026-12-18 | Question | BRL: should the swapped Waterpeil/Rivierbodem tooltips (and "meter" for Weerstand) be corrected? |
 | 2026-12-18 | Decision | BRL: the layer choice (Laag) and the checkbox stay without effect on the request, and the swapped Waterpeil/Rivierbodem tooltips and "meter" for Weerstand stay as they are, as in the old app. Answers the two BRL questions above |
 | 2026-12-18 | Decision | From Dig on, bugs of the old app are kept and only listed here as Questions. Fixes already in the stack (Abstraction, Drainage, BRL) stay |
+| 2026-12-18 | Decision | Dig step 2 starts both fields again each time it opens (extent 1000, depth 10), as in the old app; BRL keeps its extent in the store |
+| 2026-12-18 | Decision | Dig keeps the old behaviour of using only the first area and of not checking the depth field before Berekenen (the depth message still shows), per the rule of 2026-12-18 |
+| 2026-12-18 | Deviation | A failed Dig calculation shows a message and stays on step 2, like the other tools; the old app kept the button spinning. Only this error handling is added |
+| 2026-12-18 | Deviation | The request now sends the correct CRS key `name` in `crs.properties`; the old code had a typo (`nreturn ame`) that the server ignores |
+| 2026-12-18 | Question | Dig: an empty or negative depth still lets Berekenen run (the old code never checked the depth field). Should it block? |
+| 2026-12-18 | Question | Dig: only the first drawn area is calculated and the others are silently ignored (the old code says "for now only one"). Should the app say so or allow more? |
+| 2026-12-18 | Note | Dig checked with the baseline polygon and inputs (checklist G) against the test WPS: the request has the same inputs as the old app's (area 1000, layer "1", depth 10), step 3 looks like `results/dig/step-3.png`, 64 result layers, tree Verschil/Referentie/Scenario/Basisdata; going back to step 2 clears the layers and resets the fields; no console errors. The map value depends on the clicked point (the baseline -1.65 has no recorded point; the centre of the area gave -2.47) |

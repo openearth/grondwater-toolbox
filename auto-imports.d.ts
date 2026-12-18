@@ -75,6 +75,7 @@ declare global {
   const useBrlStore: typeof import('./src/stores/brl.js').useBrlStore
   const useCssModule: typeof import('vue').useCssModule
   const useCssVars: typeof import('vue').useCssVars
+  const useDigStore: typeof import('./src/stores/dig.js').useDigStore
   const useDrainageStore: typeof import('./src/stores/drainage.js').useDrainageStore
   const useId: typeof import('vue').useId
   const useLink: typeof import('vue-router').useLink
@@ -171,6 +172,7 @@ declare module 'vue' {
     readonly useBrlStore: UnwrapRef<typeof import('./src/stores/brl.js')['useBrlStore']>
     readonly useCssModule: UnwrapRef<typeof import('vue')['useCssModule']>
     readonly useCssVars: UnwrapRef<typeof import('vue')['useCssVars']>
+    readonly useDigStore: UnwrapRef<typeof import('./src/stores/dig.js')['useDigStore']>
     readonly useDrainageStore: UnwrapRef<typeof import('./src/stores/drainage.js')['useDrainageStore']>
     readonly useId: UnwrapRef<typeof import('vue')['useId']>
     readonly useLink: UnwrapRef<typeof import('vue-router')['useLink']>
