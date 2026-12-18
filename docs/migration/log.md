@@ -79,3 +79,5 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | 2026-12-18 | Note | BRL checked with the baseline polygon and inputs (checklist G) against the test WPS: the request is the same as the old app's, step 3 looks like `results/brl/step-3.png`, the map value "verschil grondwaterstand laag 1" is 0.60 (the baseline), 64 result layers; saving, importing the current and the old file, and reset work; no console errors |
 | 2026-12-18 | Question | BRL: should the layer choice (Laag) and the checkbox change the request? Now they do nothing, as in the old app |
 | 2026-12-18 | Question | BRL: should the swapped Waterpeil/Rivierbodem tooltips (and "meter" for Weerstand) be corrected? |
+| 2026-12-18 | Decision | BRL: the layer choice (Laag) and the checkbox stay without effect on the request, and the swapped Waterpeil/Rivierbodem tooltips and "meter" for Weerstand stay as they are, as in the old app. Answers the two BRL questions above |
+| 2026-12-18 | Decision | From Dig on, bugs of the old app are kept and only listed here as Questions. Fixes already in the stack (Abstraction, Drainage, BRL) stay |
