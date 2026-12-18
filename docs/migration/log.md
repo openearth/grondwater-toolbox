@@ -14,7 +14,7 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | Shared screens and map (#119) | waiting for your check | #131 | no |
 | Abstraction (#120) | waiting for your check | #133 | no |
 | Drainage (#121) | waiting for your check | #134 | no |
-| BRL (#122) | not started | | |
+| BRL (#122) | waiting for your check | #135 | no |
 | Dig (#123) | not started | | |
 
 ## Log
