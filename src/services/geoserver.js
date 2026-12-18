@@ -112,6 +112,23 @@ export function wmsTileUrl (layer, style = '') {
   return `${geoserverBaseUrl}/wms?${params}&bbox={bbox-epsg-3857}`
 }
 
+// Tile address for a result layer on the GeoServer address the calculation returned.
+// Same parameters as the old generateWmsLayer.
+export function resultTileUrl ({ url, layer }) {
+  return geoServerUrl({
+    url,
+    service: 'WMS',
+    request: 'GetMap',
+    layers: layer,
+    style: '',
+    srs: 'EPSG:3857',
+    transparent: true,
+    bbox: '{bbox-epsg-3857}',
+    format: 'image/png',
+    encode: false,
+  })
+}
+
 export const waterwaysReferenceLayer = {
   id: 'waterways-reference',
   tiles: [wmsTileUrl('vaarwegvakken:bnd_l2_d_ln')],

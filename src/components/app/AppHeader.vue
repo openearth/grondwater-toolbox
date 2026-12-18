@@ -6,6 +6,12 @@
       </router-link>
     </v-app-bar-title>
 
+    <template v-if="$slots.actions">
+      <v-spacer />
+      <slot name="actions" />
+      <v-spacer />
+    </template>
+
     <template #append>
       <slot />
     </template>
