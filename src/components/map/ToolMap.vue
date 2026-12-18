@@ -34,6 +34,8 @@
         <map-layer-info v-if="toolStore.currentStepNumber === 3" :layers="mapStore.activeWmsLayers" />
       </template>
 
+      <map-selection-highlight />
+
       <map-fly-to />
     </app-map>
   </div>

@@ -21,6 +21,12 @@ export const useMapStore = defineStore('map', () => {
   // 'simple_select' lets the user draw; 'static' locks the drawn areas.
   const drawMode = ref('simple_select')
   const markerStatic = ref(false)
+  // Id of the drawn area whose settings card is hovered.
+  const highlightedSelection = ref(null)
+
+  function setHighlightedSelection (id) {
+    highlightedSelection.value = id
+  }
 
   function setMapIsActive (isActive) {
     mapIsActive.value = isActive
@@ -77,6 +83,7 @@ export const useMapStore = defineStore('map', () => {
   const activeWmsLayers = computed(() => wmsLayers.value
     .filter(layer => !hiddenWmsLayers.value.includes(layer.id)))
 
+  // `options` are Mapbox flyTo options, or `{ bounds, padding }` to fit an extent.
   function flyTo (options) {
     flyToRequest.value = { ...options }
   }
@@ -132,6 +139,7 @@ export const useMapStore = defineStore('map', () => {
     loadingWmsLayers.value = false
     drawMode.value = 'simple_select'
     markerStatic.value = false
+    highlightedSelection.value = null
   }
 
   return {
@@ -146,6 +154,8 @@ export const useMapStore = defineStore('map', () => {
     flyToRequest,
     drawMode,
     markerStatic,
+    highlightedSelection,
+    setHighlightedSelection,
     flyTo,
     setLayers,
     toggleWmsLayer,

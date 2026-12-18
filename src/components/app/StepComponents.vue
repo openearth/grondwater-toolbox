@@ -12,6 +12,7 @@
   import MarkerNotification from '@/components/abstraction/MarkerNotification.vue'
   import MarkerPlaced from '@/components/abstraction/MarkerPlaced.vue'
   import SurfaceProfile from '@/components/abstraction/SurfaceProfile.vue'
+  import PolygonDrainageSelectionConfiguration from '@/components/drainage/PolygonDrainageSelectionConfiguration.vue'
   import SelectionList from '@/components/selection-list/SelectionList.vue'
 
   // Components named in the tool settings. The others come with their tool.
@@ -19,6 +20,7 @@
     'marker-configuration': MarkerConfiguration,
     'marker-notification': MarkerNotification,
     'marker-placed': MarkerPlaced,
+    'polygon-drainage-selection-configuration': PolygonDrainageSelectionConfiguration,
     'selection-list': SelectionList,
     'surface-profile': SurfaceProfile,
   }

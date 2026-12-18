@@ -13,7 +13,7 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | Shared calculations and tool settings (#118) | waiting for your check | #130 | no |
 | Shared screens and map (#119) | waiting for your check | #131 | no |
 | Abstraction (#120) | waiting for your check | #133 | no |
-| Drainage (#121) | not started | | |
+| Drainage (#121) | waiting for your check | | no |
 | BRL (#122) | not started | | |
 | Dig (#123) | not started | | |
 
@@ -57,6 +57,13 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | 2026-12-17 | Deviation | The map popup shows an empty value for a layer that fails; the old code threw an error (`toFixed` of nothing) and showed no popup |
 | 2026-12-17 | Problem | The GeoServer host (`VITE_GEOSERVER_BASE_URL`, also used in the layer addresses the WPS returns) does not exist in DNS at the moment (`ERR_NAME_NOT_RESOLVED`, also with public DNS). Result layers, legend, map values and "Lagen exporteren" cannot load in the old or the new app until it is back. Calculation, results tree, transparency slider and "Selectie opslaan" were checked; the map values and the export still need checking |
 | 2026-12-18 | Note | GeoServer is back. Abstraction checked at the baseline point with the test WPS: the result layer looks like `results/abstraction/step-3.png`; clicking the pin shows -0.18 for "verschil grondwaterstand laag 1" (the baseline -0.07 has no clicked point, see 2026-12-17); `layers.zip` holds one `.tiff` per layer (64 result layers and `AHN_F250_M`); no console errors |
+| 2026-12-18 | Decision | Drainage step 2: hovering an area's settings card draws that area's outline in orange (`#f79502`) on the map (asked and agreed). The old code tried to recolour a map layer that the Drainage map never had, so nothing happened and Mapbox logged an error on each hover. BRL and Dig can use the same highlight |
+| 2026-12-18 | Decision | The Drainage settings per area live in a `drainage` store; the card title is read from the area name instead of being copied |
+| 2026-12-18 | Deviation | Renaming an area in step 1 now also renames its Drainage card. The old rename sent `{ id, name }` while the drainage store read `selection`, so the card kept its first name |
+| 2026-12-18 | Deviation | A failed Drainage calculation shows a message and stays on step 2 with Berekenen usable again; the old app threw an error in the console and kept the button spinning |
+| 2026-12-18 | Deviation | "Totaal drainage veranderingen" is also shown when the total is 0 (as `0.00`); the old app hid it for 0 |
+| 2026-12-18 | Deviation | Step 2 zooms to the drawn areas; the old app zoomed to the waterways found within 100 m of them, so the old view is a little wider |
+| 2026-12-18 | Note | Drainage checked with the baseline polygon and inputs (checklist G) against the test WPS: step 3 looks like `results/drainage/step-3.png` (no visible change on layer 1), total `0.00 (m3/dag)`, map value 0.00, 64 result layers, `layers.zip` 6.4 MB; going back keeps the settings, deleting the area removes them; no console errors |
 | 2026-12-18 | Decision | Added Vitest unit tests (`npm run test:unit`) for the WPS services, GeoServer helpers and cell estimator added in #130, mocking `axios` and stubbing env vars; no live server is used. Added as a CI check in `check.yml` |
 | 2026-12-21 | Decision | Text fields and selects default to `variant: 'underlined'` with `color: 'primary'` in `src/plugins/vuetify.js`, so forms look like the old app (plain underlined fields, blue label on focus) instead of the Vuetify 3/4 grey filled default. Set globally, so no form needs its own variant |
 
