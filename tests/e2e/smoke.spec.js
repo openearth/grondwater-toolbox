@@ -26,3 +26,13 @@ test('abstraction step 1 asks for a pin and has no top bar buttons', async ({ pa
   await expect(page.getByTitle('Resetten')).toHaveCount(0)
   await expect(page.getByTitle('Selectie opslaan')).toHaveCount(0)
 })
+
+test('drainage step 1 asks for a polygon and keeps step 2 locked', async ({ page, context, baseURL }) => {
+  await context.addCookies([{ name: 'gtb_tac_accepted', value: 'true', url: baseURL }])
+  await page.goto('/tools/drainage')
+  await page.getByRole('link', { name: 'Volgende' }).click()
+  await expect(page).toHaveURL(/\/tools\/drainage\/step-1$/)
+  await expect(page.getByText('Teken een polygoon')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Volgende' })).toHaveClass(/v-btn--disabled/)
+  await expect(page.getByTitle('Resetten')).toHaveCount(0)
+})

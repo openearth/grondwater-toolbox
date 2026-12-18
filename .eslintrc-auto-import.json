@@ -83,6 +83,7 @@
     "useAttrs": true,
     "useCssModule": true,
     "useCssVars": true,
+    "useDrainageStore": true,
     "useId": true,
     "useLink": true,
     "useMapStore": true,

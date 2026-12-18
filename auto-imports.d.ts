@@ -74,6 +74,7 @@ declare global {
   const useAttrs: typeof import('vue').useAttrs
   const useCssModule: typeof import('vue').useCssModule
   const useCssVars: typeof import('vue').useCssVars
+  const useDrainageStore: typeof import('./src/stores/drainage.js').useDrainageStore
   const useId: typeof import('vue').useId
   const useLink: typeof import('vue-router').useLink
   const useMapStore: typeof import('./src/stores/map.js').useMapStore
@@ -168,6 +169,7 @@ declare module 'vue' {
     readonly useAttrs: UnwrapRef<typeof import('vue')['useAttrs']>
     readonly useCssModule: UnwrapRef<typeof import('vue')['useCssModule']>
     readonly useCssVars: UnwrapRef<typeof import('vue')['useCssVars']>
+    readonly useDrainageStore: UnwrapRef<typeof import('./src/stores/drainage.js')['useDrainageStore']>
     readonly useId: UnwrapRef<typeof import('vue')['useId']>
     readonly useLink: UnwrapRef<typeof import('vue-router')['useLink']>
     readonly useMapStore: UnwrapRef<typeof import('./src/stores/map.js')['useMapStore']>
