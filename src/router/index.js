@@ -89,6 +89,7 @@ router.beforeEach(to => {
     useSelectionsStore().reset()
     useProfileStore().reset()
     useAbstractionStore().reset()
+    useDrainageStore().reset()
   }
 
   if (to.meta.step) {

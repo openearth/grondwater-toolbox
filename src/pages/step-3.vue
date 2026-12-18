@@ -6,6 +6,14 @@
 
     <results-tree />
 
+    <template v-if="drainageStore.drainageSum !== null">
+      <v-divider class="my-6" />
+
+      <p class="text-h6">
+        Totaal drainage veranderingen: <code>{{ Number(drainageStore.drainageSum).toFixed(2) }} (m3/dag)</code>
+      </p>
+    </template>
+
     <v-divider class="my-6" />
 
     <sidebar-footer>
@@ -36,10 +44,10 @@
 </template>
 
 <script setup>
-  // The drainage total comes with the Drainage tool.
   const router = useRouter()
   const toolStore = useToolStore()
   const mapStore = useMapStore()
+  const drainageStore = useDrainageStore()
 
   const exporting = ref(false)
 
