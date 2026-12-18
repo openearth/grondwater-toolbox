@@ -12,7 +12,7 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | Baseline results | partly: step 3 screenshots are in `results/<tool>/step-3.png`; Drainage has no value on purpose; the Abstraction clicked point is missing | | |
 | Shared calculations and tool settings (#118) | waiting for your check | #130 | no |
 | Shared screens and map (#119) | waiting for your check | #131 | no |
-| Abstraction (#120) | waiting for your check; result layers, map values and export not checked yet (GeoServer unreachable, see log) | | no |
+| Abstraction (#120) | waiting for your check; result layers, map values and export not checked yet (GeoServer unreachable, see log) | #133 | no |
 | Drainage (#121) | not started | | |
 | BRL (#122) | not started | | |
 | Dig (#123) | not started | | |
