@@ -36,6 +36,7 @@ declare module 'vue' {
     MarkerNotification: typeof import('./src/components/abstraction/MarkerNotification.vue')['default']
     MarkerPlaced: typeof import('./src/components/abstraction/MarkerPlaced.vue')['default']
     PolygonDrainageSelectionConfiguration: typeof import('./src/components/drainage/PolygonDrainageSelectionConfiguration.vue')['default']
+    PolygonSelectionConfiguration: typeof import('./src/components/dig/PolygonSelectionConfiguration.vue')['default']
     ProfileChart: typeof import('./src/components/abstraction/ProfileChart.vue')['default']
     ResetAction: typeof import('./src/components/step-actions/ResetAction.vue')['default']
     ResultsTree: typeof import('./src/components/results/ResultsTree.vue')['default']

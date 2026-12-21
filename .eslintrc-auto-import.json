@@ -84,6 +84,7 @@
     "useBrlStore": true,
     "useCssModule": true,
     "useCssVars": true,
+    "useDigStore": true,
     "useDrainageStore": true,
     "useId": true,
     "useLink": true,
