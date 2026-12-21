@@ -50,6 +50,7 @@
           :aria-label="`Verschil ${levels[level].label}`"
           class="brl-configuration-form__difference"
           density="compact"
+          hide-details="auto"
           :messages="rangeWarning(level, row)"
           :rules="[rules.required]"
           type="number"
@@ -122,14 +123,19 @@
   .brl-configuration-form__row > div {
     align-self: stretch;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     min-height: 56px;
-    padding: 4px 8px;
+    padding: 8px;
     border: thin solid rgba(0, 0, 0, .12);
   }
 
   .brl-configuration-form__row > div > .v-input {
     width: 100%;
+  }
+
+  /* The level label has no field around it, so it needs the offset of the input text. */
+  .brl-configuration-form__row:not(.brl-configuration-form__row--header) > div:nth-child(2) {
+    padding-top: 16px;
   }
 
   .brl-configuration-form__row--header > div {
