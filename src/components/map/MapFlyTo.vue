@@ -10,8 +10,14 @@
   const mapStore = useMapStore()
 
   watch(() => mapStore.flyToRequest, options => {
-    if (options) {
-      map.value?.flyTo(options)
+    if (!options) {
+      return
+    }
+    const { bounds, ...rest } = options
+    if (bounds) {
+      map.value?.fitBounds(bounds, rest)
+    } else {
+      map.value?.flyTo(rest)
     }
   })
 </script>
