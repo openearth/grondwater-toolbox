@@ -1,5 +1,9 @@
 <template>
   <app-header>
+    <template #actions>
+      <step-actions />
+    </template>
+
     <v-menu location="bottom end">
       <template #activator="{ props }">
         <v-btn icon="mdi-dots-vertical" v-bind="props" />

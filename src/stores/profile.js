@@ -1,10 +1,13 @@
 import { getProfileData } from '@/services/wps'
+import { profileChartData } from '@/utils/profile-chart-data'
 
 // Soil profile at the placed pin (the old `abstraction.profile`).
 export const useProfileStore = defineStore('profile', () => {
   const profile = ref(null)
   const loading = ref(false)
   const error = ref(null)
+
+  const chartData = computed(() => profile.value ? profileChartData(profile.value) : [])
 
   async function loadProfile ({ lng, lat, width, height }) {
     loading.value = true
@@ -30,5 +33,5 @@ export const useProfileStore = defineStore('profile', () => {
     error.value = null
   }
 
-  return { profile, loading, error, loadProfile, removeProfile, reset }
+  return { profile, chartData, loading, error, loadProfile, removeProfile, reset }
 })

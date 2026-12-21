@@ -12,7 +12,7 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | Baseline results | partly: step 3 screenshots are in `results/<tool>/step-3.png`; Drainage has no value on purpose; the Abstraction clicked point is missing | | |
 | Shared calculations and tool settings (#118) | waiting for your check | #130 | no |
 | Shared screens and map (#119) | waiting for your check | #131 | no |
-| Abstraction (#120) | not started | | |
+| Abstraction (#120) | waiting for your check | #133 | no |
 | Drainage (#121) | not started | | |
 | BRL (#122) | not started | | |
 | Dig (#123) | not started | | |
@@ -46,5 +46,17 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | 2026-12-17 | Deviation | When fetching the waterways of a drawn area fails, a message is shown and the spinner stops (the old code wrote to the console and kept spinning) |
 | 2026-12-17 | Deviation | Opening a tool introduction also resets the step locks; the old app kept step 2 open from an earlier visit |
 | 2026-12-17 | Deviation | The pin button is turned off after a page change; in the old app it stayed on internally and needed two clicks |
+| 2026-12-17 | Decision | Abstraction chart with `echarts` 6 and `vue-echarts` 8; export with `jszip` and `file-saver` (`jszip-utils` dropped), as the brief says |
+| 2026-12-17 | Decision | Top bar buttons follow `actions` in the tool settings, as in the old app: Abstraction step 2 has only "Resetten", step 3 has "Resetten" and "Selectie opslaan". The checklist (section C, step 2) also lists "Selectie opslaan" in step 2; that is not what the old app does |
+| 2026-12-17 | Decision | Abstraction step 2 shows the pin but not the soil chart, as in the tool settings (`marker-placed`, `marker-configuration`). The checklist (section C, step 2) says the chart is still shown; that is not what the old app does |
+| 2026-12-17 | Decision | The estimate notice keeps the code text "Het aantal rekencellen is … (maximum: 25.000)."; the checklist text "Geschat aantal horizontale cellen" is not in the old code |
+| 2026-12-17 | Deviation | Hidden result layers are kept as a list of ids and replaced on each calculation; the old app added to the list every time, with duplicates |
+| 2026-12-17 | Deviation | "Lagen exporteren" leaves out layers that fail to download and shows a warning; the old app only wrote them to the console |
+| 2026-12-17 | Deviation | "Selectie opslaan" saves the pin as `[lng, lat]` with the result layers and the soil profile. The old app saved a copy of the Mapbox marker object, which could not be turned into JSON reliably |
+| 2026-12-17 | Deviation | A failed Abstraction calculation shows a message and stays on step 2; the old app only wrote the error to the console |
+| 2026-12-17 | Deviation | The map popup shows an empty value for a layer that fails; the old code threw an error (`toFixed` of nothing) and showed no popup |
+| 2026-12-17 | Problem | The GeoServer host (`VITE_GEOSERVER_BASE_URL`, also used in the layer addresses the WPS returns) does not exist in DNS at the moment (`ERR_NAME_NOT_RESOLVED`, also with public DNS). Result layers, legend, map values and "Lagen exporteren" cannot load in the old or the new app until it is back. Calculation, results tree, transparency slider and "Selectie opslaan" were checked; the map values and the export still need checking |
+| 2026-12-18 | Note | GeoServer is back. Abstraction checked at the baseline point with the test WPS: the result layer looks like `results/abstraction/step-3.png`; clicking the pin shows -0.18 for "verschil grondwaterstand laag 1" (the baseline -0.07 has no clicked point, see 2026-12-17); `layers.zip` holds one `.tiff` per layer (64 result layers and `AHN_F250_M`); no console errors |
 | 2026-12-18 | Decision | Added Vitest unit tests (`npm run test:unit`) for the WPS services, GeoServer helpers and cell estimator added in #130, mocking `axios` and stubbing env vars; no live server is used. Added as a CI check in `check.yml` |
+| 2026-12-21 | Decision | Text fields and selects default to `variant: 'underlined'` with `color: 'primary'` in `src/plugins/vuetify.js`, so forms look like the old app (plain underlined fields, blue label on focus) instead of the Vuetify 3/4 grey filled default. Set globally, so no form needs its own variant |
 
