@@ -46,3 +46,5 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | 2026-12-17 | Deviation | When fetching the waterways of a drawn area fails, a message is shown and the spinner stops (the old code wrote to the console and kept spinning) |
 | 2026-12-17 | Deviation | Opening a tool introduction also resets the step locks; the old app kept step 2 open from an earlier visit |
 | 2026-12-17 | Deviation | The pin button is turned off after a page change; in the old app it stayed on internally and needed two clicks |
+| 2026-12-18 | Decision | Added Vitest unit tests (`npm run test:unit`) for the WPS services, GeoServer helpers and cell estimator added in #130, mocking `axios` and stubbing env vars; no live server is used. Added as a CI check in `check.yml` |
+
