@@ -11,9 +11,24 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AppHeader: typeof import('./src/components/app/AppHeader.vue')['default']
     AppMap: typeof import('./src/components/map/AppMap.vue')['default']
+    AppSidebar: typeof import('./src/components/app/AppSidebar.vue')['default']
+    MapDrawControl: typeof import('./src/components/map/MapDrawControl.vue')['default']
+    MapMarkerControl: typeof import('./src/components/map/MapMarkerControl.vue')['default']
     MapRasterLayer: typeof import('./src/components/map/MapRasterLayer.vue')['default']
+    MapSearch: typeof import('./src/components/map/MapSearch.vue')['default']
+    MapSelectTool: typeof import('./src/components/map/MapSelectTool.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    SelectionList: typeof import('./src/components/selection-list/SelectionList.vue')['default']
+    SelectionListItem: typeof import('./src/components/selection-list/SelectionListItem.vue')['default']
+    SidebarFooter: typeof import('./src/components/app/SidebarFooter.vue')['default']
+    SidebarProgress: typeof import('./src/components/app/SidebarProgress.vue')['default']
+    StepComponents: typeof import('./src/components/app/StepComponents.vue')['default']
+    ToastMessage: typeof import('./src/components/app/ToastMessage.vue')['default']
+    ToolLayout: typeof import('./src/components/app/ToolLayout.vue')['default']
+    ToolMap: typeof import('./src/components/map/ToolMap.vue')['default']
+    WelcomeDialog: typeof import('./src/components/app/WelcomeDialog.vue')['default']
   }
 }

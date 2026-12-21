@@ -157,10 +157,10 @@ One example per tool. Use the same inputs on the old and new app, then compare. 
 
 | Tool | Area (place) | Inputs | Saved result |
 |---|---|---|---|
-| Abstraction | [5.807905723316793,52.23024888290581] | amount 500, area 5000 m, resolution 250m, layer 1 (about 400 cells) | abstraction.png + 	-0.07 |
-| Drainage | [[[4.833772422052164,52.0239802795879],[4.837152267042683,52.01847733413362],[4.839933597815275,52.01906232505971],[4.83641292595081,52.02465185256031],[4.833772422052164,52.0239802795879]]] | one polygon, area 1000 m, resistance 10 d, depth 2.5 m-NAP, 250m, layer 1 | drainage.png + total m3/dag_ |
-| BRL | [[[5.3412300897439025,51.82509246207019],[5.374566839977803,51.78199024278376],[5.423662781233617,51.80898080364665],[5.393962767388729,51.84793865352995],[5.3412300897439025,51.82509246207019]]] | one polygon over a waterway, Hoofd ticked, stage +1 m, layer 1 | brl + 0.60 |
-| Dig | [[[5.683034560125861,52.60889017988245],[5.677126622368775,52.6019137151801],[5.703274717254629,52.59852474563468],[5.705134623585764,52.60902305413933],[5.683034560125861,52.60889017988245]]] | one polygon, area 1000 m, depth 10 m | dig.png + -1.65 |
+| Abstraction | [5.807905723316793,52.23024888290581] | amount 500, area 5000 m, resolution 250m, layer 1 (about 400 cells) | `results/abstraction/step-3.png` + -0.07 |
+| Drainage | [[[4.833772422052164,52.0239802795879],[4.837152267042683,52.01847733413362],[4.839933597815275,52.01906232505971],[4.83641292595081,52.02465185256031],[4.833772422052164,52.0239802795879]]] | one polygon, area 1000 m, resistance 10 d, depth 2.5 m-NAP, 250m, layer 1 | `results/drainage/step-3.png` + total m3/dag_ |
+| BRL | [[[5.3412300897439025,51.82509246207019],[5.374566839977803,51.78199024278376],[5.423662781233617,51.80898080364665],[5.393962767388729,51.84793865352995],[5.3412300897439025,51.82509246207019]]] | one polygon over a waterway, Hoofd ticked, stage +1 m, layer 1 | `results/brl/step-3.png` + 0.60 |
+| Dig | [[[5.683034560125861,52.60889017988245],[5.677126622368775,52.6019137151801],[5.703274717254629,52.59852474563468],[5.705134623585764,52.60902305413933],[5.683034560125861,52.60889017988245]]] | one polygon, area 1000 m, depth 10 m | `results/dig/step-3.png` + -1.65 |
 
 ---
 
@@ -170,5 +170,5 @@ One example per tool. Use the same inputs on the old and new app, then compare. 
 2. Which area and inputs should we used for the fixed examples? A small area keeps the calculation fast.
 3. Are the allowed ranges for BRL and the limit of 25,000 cells final, or are they expected to change?
 4. Should "Dig" keep using only the first polygon?
-5. The home page, the legal text and the "Over" page: must the text stay exactly as it is?
+5. The home page, the legal text and the "Over" page: must the text stay exactly as it is? **Answer (2026-12-17): yes, exactly as it is.**
 6. Which of the `(?)` items above work as described? (to be checked in the running app)

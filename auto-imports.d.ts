@@ -75,11 +75,15 @@ declare global {
   const useCssVars: typeof import('vue').useCssVars
   const useId: typeof import('vue').useId
   const useLink: typeof import('vue-router').useLink
+  const useMapStore: typeof import('./src/stores/map.js').useMapStore
   const useModel: typeof import('vue').useModel
+  const useProfileStore: typeof import('./src/stores/profile.js').useProfileStore
   const useRoute: typeof import('vue-router').useRoute
   const useRouter: typeof import('vue-router').useRouter
+  const useSelectionsStore: typeof import('./src/stores/selections.js').useSelectionsStore
   const useSlots: typeof import('vue').useSlots
   const useTemplateRef: typeof import('vue').useTemplateRef
+  const useToolStore: typeof import('./src/stores/tool.js').useToolStore
   const watch: typeof import('vue').watch
   const watchEffect: typeof import('vue').watchEffect
   const watchPostEffect: typeof import('vue').watchPostEffect
@@ -164,11 +168,15 @@ declare module 'vue' {
     readonly useCssVars: UnwrapRef<typeof import('vue')['useCssVars']>
     readonly useId: UnwrapRef<typeof import('vue')['useId']>
     readonly useLink: UnwrapRef<typeof import('vue-router')['useLink']>
+    readonly useMapStore: UnwrapRef<typeof import('./src/stores/map.js')['useMapStore']>
     readonly useModel: UnwrapRef<typeof import('vue')['useModel']>
+    readonly useProfileStore: UnwrapRef<typeof import('./src/stores/profile.js')['useProfileStore']>
     readonly useRoute: UnwrapRef<typeof import('vue-router')['useRoute']>
     readonly useRouter: UnwrapRef<typeof import('vue-router')['useRouter']>
+    readonly useSelectionsStore: UnwrapRef<typeof import('./src/stores/selections.js')['useSelectionsStore']>
     readonly useSlots: UnwrapRef<typeof import('vue')['useSlots']>
     readonly useTemplateRef: UnwrapRef<typeof import('vue')['useTemplateRef']>
+    readonly useToolStore: UnwrapRef<typeof import('./src/stores/tool.js')['useToolStore']>
     readonly watch: UnwrapRef<typeof import('vue')['watch']>
     readonly watchEffect: UnwrapRef<typeof import('vue')['watchEffect']>
     readonly watchPostEffect: UnwrapRef<typeof import('vue')['watchPostEffect']>

@@ -2,7 +2,7 @@
 
 ## Project overview
 
-This is a Vue 3 single-page app using Vue Router, Pinia, Vuetify 4, Vite and Mapbox GL. It is being rebuilt from the old Vue 2 app (see Migration). The router serves a shared three-step workflow; the active tool is selected by `/tools/:config`. The tools (abstraction, drainage, brl, dig) are not moved yet; the app currently shows only the base layout.
+This is a Vue 3 single-page app using Vue Router, Pinia, Vuetify 4, Vite and Mapbox GL. It is being rebuilt from the old Vue 2 app (see Migration). The router serves a shared three-step workflow; the active tool is selected by `/tools/:config`. The home page, the tool layout (sidebar with the steps, map with drawing, pin and search) and the terms dialog are in place; the tool forms and calculations (abstraction, drainage, brl, dig) are not moved yet.
 
 For the user's end-to-end workflow, see [docs/workflow.md](docs/workflow.md). [docs/architecture.md](docs/architecture.md) still describes the old app on `master`; it is rewritten as parts are moved.
 

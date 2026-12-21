@@ -8,10 +8,10 @@ One line per decision, deviation or open problem. Newest at the bottom.
 |---|---|---|---|
 | Set up the new app (theme, layout, map, checks) | done | #127 (merged) | yes |
 | Project brief | done | #128 (merged) | yes |
-| Checklist decisions | done; checklist questions H1, H2, H4–H6 still open | #129 (merged) | partly |
-| Baseline results | partly: screenshots are in `docs/migration/`, not yet in `results/<tool>/`; Drainage has no value on purpose | | |
+| Checklist decisions | done; checklist questions H1, H2, H4 and H6 still open | #129 (merged) | partly |
+| Baseline results | partly: step 3 screenshots are in `results/<tool>/step-3.png`; Drainage has no value on purpose; the Abstraction clicked point is missing | | |
 | Shared calculations and tool settings (#118) | waiting for your check | #130 | no |
-| Shared screens and map (#119) | not started | | |
+| Shared screens and map (#119) | waiting for your check | #131 | no |
 | Abstraction (#120) | not started | | |
 | Drainage (#121) | not started | | |
 | BRL (#122) | not started | | |
@@ -37,4 +37,14 @@ One line per decision, deviation or open problem. Newest at the bottom.
 | 2026-12-17 | Deviation | `geoServerUrl` leaves out parameters that are `null` (the old `query-string` sent a bare `bbox` when no point or bounds were given); such a request was invalid either way |
 | 2026-12-17 | Problem | The soil profile request (`brl_wps_modelprofile`) gets a 500 server error from the production WPS (`VITE_WPS`); the same request works on `VITE_WPS_TEST`. The live old app has the same failure, so it is a server problem, not a migration difference. The soil profile cannot be compared until it is fixed |
 | 2026-12-17 | Problem | The Abstraction baseline value (-0.07) does not say where on the map it was read. Through the new services, the first layer gives -0.18 at the pin itself. Record the clicked point (or layer) in the baseline |
+| 2026-12-17 | Decision | Home page, legal text and "Over" page keep their text exactly (checklist question H5) |
+| 2026-12-17 | Decision | Markdown is turned into HTML with `marked`, the package the old `markdown-loader` used (see `brief.md`) |
+| 2026-12-17 | Decision | The step 3 screenshots moved from `docs/migration/<tool>.png` to `docs/migration/results/<tool>/step-3.png` |
+| 2026-12-17 | Decision | One `ToolMap` with map settings per map name (`abstraction-map`: pin only; the others: drawing and pin, waterways below the drawn areas) replaces the four old map components. The tool JSON files are unchanged |
+| 2026-12-17 | Decision | The draw and pin "locked" state lives in the map store (`drawMode`, `markerStatic`) instead of on the map object (`$root.map.__draw`, `__markerControl`) |
+| 2026-12-17 | Deviation | Changing a drawn area (`draw.update`) works again: the old code called `updateSelection` with the event and threw an error, so the change was not saved and the waterways were not fetched again |
+| 2026-12-17 | Deviation | When fetching the waterways of a drawn area fails, a message is shown and the spinner stops (the old code wrote to the console and kept spinning) |
+| 2026-12-17 | Deviation | Opening a tool introduction also resets the step locks; the old app kept step 2 open from an earlier visit |
+| 2026-12-17 | Deviation | The pin button is turned off after a page change; in the old app it stayed on internally and needed two clicks |
 | 2026-12-18 | Decision | Added Vitest unit tests (`npm run test:unit`) for the WPS services, GeoServer helpers and cell estimator added in #130, mocking `axios` and stubbing env vars; no live server is used. Added as a CI check in `check.yml` |
+
