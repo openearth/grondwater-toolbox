@@ -72,6 +72,7 @@ declare global {
   const useAbstractionStore: typeof import('./src/stores/abstraction.js').useAbstractionStore
   const useAppStore: typeof import('./src/stores/app.js').useAppStore
   const useAttrs: typeof import('vue').useAttrs
+  const useBrlStore: typeof import('./src/stores/brl.js').useBrlStore
   const useCssModule: typeof import('vue').useCssModule
   const useCssVars: typeof import('vue').useCssVars
   const useDrainageStore: typeof import('./src/stores/drainage.js').useDrainageStore
@@ -167,6 +168,7 @@ declare module 'vue' {
     readonly useAbstractionStore: UnwrapRef<typeof import('./src/stores/abstraction.js')['useAbstractionStore']>
     readonly useAppStore: UnwrapRef<typeof import('./src/stores/app.js')['useAppStore']>
     readonly useAttrs: UnwrapRef<typeof import('vue')['useAttrs']>
+    readonly useBrlStore: UnwrapRef<typeof import('./src/stores/brl.js')['useBrlStore']>
     readonly useCssModule: UnwrapRef<typeof import('vue')['useCssModule']>
     readonly useCssVars: UnwrapRef<typeof import('vue')['useCssVars']>
     readonly useDrainageStore: UnwrapRef<typeof import('./src/stores/drainage.js')['useDrainageStore']>
