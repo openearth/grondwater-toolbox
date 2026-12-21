@@ -9,7 +9,6 @@
     <template v-if="$slots.actions">
       <v-spacer />
       <slot name="actions" />
-      <v-spacer />
     </template>
 
     <template #append>
@@ -17,3 +16,16 @@
     </template>
   </v-app-bar>
 </template>
+
+<style>
+  .app-header .v-toolbar-title {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .app-header .v-toolbar-title__placeholder {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+</style>
