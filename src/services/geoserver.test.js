@@ -84,7 +84,7 @@ describe('wmsTileUrl', () => {
 describe('waterwaysReferenceLayer', () => {
   it('points at the shared waterways layer tiles', () => {
     expect(waterwaysReferenceLayer.id).toBe('waterways-reference')
-    expect(waterwaysReferenceLayer.tiles).toEqual([wmsTileUrl('vaarwegvakken:bnd_l2_d_ln')])
+    expect(waterwaysReferenceLayer.tiles).toEqual([wmsTileUrl('basisdata:bnd_poly')])
   })
 })
 
