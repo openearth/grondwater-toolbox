@@ -4,7 +4,48 @@
  * Configures SASS variables and Vuetify overwrites
  */
 
-// https://vuetifyjs.com/features/sass-variables/`
-// @use 'vuetify/settings' with (
-//   $color-pack: false
-// );
+// https://vuetifyjs.com/features/sass-variables/
+// Breakpoints, container widths, type scale and buttons follow the old Vuetify 2 app.
+// Keep the breakpoints in sync with `display.thresholds` in src/plugins/vuetify.js.
+@use 'vuetify/settings' with (
+  $grid-breakpoints: (
+    'sm': 600px,
+    'md': 960px,
+    'lg': 1264px,
+    'xl': 1904px,
+    'xxl': 2560px,
+  ),
+  $container-max-widths: (
+    'md': 900px,
+    'lg': 1185px,
+    'xl': 1785px,
+    'xxl': 2400px,
+  ),
+  $container-padding-x: 12px,
+  $typography: (
+    'headline-large': (
+      'size': 2.125rem,
+      'line-height': 1.1764705882,
+      'letter-spacing': .0073529412em,
+    ),
+    'title-large': (
+      'size': 1.25rem,
+      'weight': 500,
+      'line-height': 1.2,
+      'letter-spacing': .0125em,
+    ),
+    'title-small': (
+      'line-height': 1.5714285714,
+    ),
+    'body-small': (
+      'line-height': 1.6666666667,
+    ),
+  ),
+  $button-text-transform: uppercase,
+  $button-text-letter-spacing: .0892857143em,
+  $card-text-line-height: 1.375rem,
+  $card-text-letter-spacing: .0071428571em,
+  $card-subtitle-line-height: 1.375rem,
+  $card-subtitle-letter-spacing: .0071428571em,
+  $card-title-padding: 1rem 1rem 0,
+);

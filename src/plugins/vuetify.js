@@ -12,6 +12,9 @@ import 'vuetify/styles'
 
 // https://vuetifyjs.com/en/introduction/why-vuetify/#feature-guides
 export default createVuetify({
+  display: {
+    thresholds: { xs: 0, sm: 600, md: 960, lg: 1264, xl: 1904, xxl: 2560 },
+  },
   defaults: {
     VTextField: { variant: 'underlined', color: 'primary' },
     VSelect: { variant: 'underlined', color: 'primary' },

@@ -3,8 +3,8 @@
 
   <v-main>
     <section>
-      <v-parallax :height="250" :src="headerImage">
-        <v-container class="tool-tiles fill-height">
+      <v-img cover :height="250" position="50% 36%" :src="headerImage">
+        <v-container class="tool-tiles d-flex align-center">
           <v-row align="center" density="compact" justify="center">
             <v-col v-for="tool in tools" :key="tool.id" cols="6" md="3">
               <v-card
@@ -13,14 +13,14 @@
                 :to="{ name: 'tool-introduction', params: { config: tool.id } }"
                 variant="outlined"
               >
-                <v-card-text class="pa-3 pa-sm-4">
+                <v-card-text class="text-medium-emphasis pa-3 pa-sm-4">
                   <v-icon color="primary" :icon="TOOL_PRESENTATION[tool.id].icon" size="32" />
 
-                  <div class="text-subtitle-2 mt-1">
+                  <div class="text-title-small mt-1">
                     {{ TOOL_PRESENTATION[tool.id].title }}
                   </div>
 
-                  <div class="text-caption">
+                  <div class="text-body-small">
                     {{ TOOL_PRESENTATION[tool.id].description }}
                   </div>
                 </v-card-text>
@@ -28,28 +28,28 @@
             </v-col>
           </v-row>
         </v-container>
-      </v-parallax>
+      </v-img>
     </section>
 
     <section>
       <v-container class="py-16">
         <v-row density="compact" justify="center">
           <v-col md="10" sm="12" xl="6">
-            <h1 class="text-h4 mb-6">Direct Online Grondwatereffect Tool (DOG Tool) - 3D grondwater effectberekening van ingrepen</h1>
-            <p class="text-body-1">Op deze pagina presenteren wij een verzameling van eenvoudige tools waarmee u geavanceerde drie dimensionale grondwatermodellen kunt aansturen. U kunt met deze tools eenvoudige verkennende berekeningen uitvoeren zonder dat u uitgebreide kennis hoeft te hebben van de achterliggende modellen en software. Mocht u wel meer willen weten over de achterliggende modellen en/of ook gebruik willen maken van de niet-stationaire versie van het LHM om detail berekeningen uit te voeren, volg dan de instructies op welke via <a href="https://nhi.nu/" target="_blank">NHI.nu</a> beschikbaar zijn.</p>
-            <p class="text-body-1">De berekeningen worden gedaan met een stationaire MODFLOW versie waarbij voor de peilen van het hoofd watersysteem gebruik gemaakt wordt van het winterpeil. Daarnaast wordt voor de grondwateraanvulling uitgegaan van een gemiddelde.</p>
-            <p class="text-body-1">De berekende effecten zijn indicatief en kunnen gebruikt worden bij het verkennen van ingrepen. De website is met de grootst mogelijke zorgvuldigheid opgezet. Echter, de website dient slechts voor informatieve doeleinden. Er kunnen geen rechten aan de informatie op de website worden ontleend en het gebruik van de website en de aangeboden informatie is voor uw eigen rekening en risico. Noch Deltares, noch andere partijen bij het NHI, aanvaarden enige vorm van aansprakelijkheid - uit welke hoofde dan ook - voor enige vorm van schade (met inbegrip van zaakschade, vermogensschade als gevolg van materiële schade en zuivere vermogensschade) die op enigerlei wijze voortvloeit uit de werking van en/of het gebruik van (informatie op) de website.</p>
-            <p class="text-body-1">Noch Deltares noch andere partijen betrokken bij het NHI kunnen garanderen dat de website virusvrij is of zonder fouten en/of onderbrekingen zal functioneren. De website kan te allen tijde worden gewijzigd door Deltares. Op de website alsmede op deze voorwaarden is Nederlands recht van toepassing.</p>
+            <h1 class="text-headline-large mb-6">Direct Online Grondwatereffect Tool (DOG Tool) - 3D grondwater effectberekening van ingrepen</h1>
+            <p class="text-body-large">Op deze pagina presenteren wij een verzameling van eenvoudige tools waarmee u geavanceerde drie dimensionale grondwatermodellen kunt aansturen. U kunt met deze tools eenvoudige verkennende berekeningen uitvoeren zonder dat u uitgebreide kennis hoeft te hebben van de achterliggende modellen en software. Mocht u wel meer willen weten over de achterliggende modellen en/of ook gebruik willen maken van de niet-stationaire versie van het LHM om detail berekeningen uit te voeren, volg dan de instructies op welke via <a href="https://nhi.nu/" target="_blank">NHI.nu</a> beschikbaar zijn.</p>
+            <p class="text-body-large">De berekeningen worden gedaan met een stationaire MODFLOW versie waarbij voor de peilen van het hoofd watersysteem gebruik gemaakt wordt van het winterpeil. Daarnaast wordt voor de grondwateraanvulling uitgegaan van een gemiddelde.</p>
+            <p class="text-body-large">De berekende effecten zijn indicatief en kunnen gebruikt worden bij het verkennen van ingrepen. De website is met de grootst mogelijke zorgvuldigheid opgezet. Echter, de website dient slechts voor informatieve doeleinden. Er kunnen geen rechten aan de informatie op de website worden ontleend en het gebruik van de website en de aangeboden informatie is voor uw eigen rekening en risico. Noch Deltares, noch andere partijen bij het NHI, aanvaarden enige vorm van aansprakelijkheid - uit welke hoofde dan ook - voor enige vorm van schade (met inbegrip van zaakschade, vermogensschade als gevolg van materiële schade en zuivere vermogensschade) die op enigerlei wijze voortvloeit uit de werking van en/of het gebruik van (informatie op) de website.</p>
+            <p class="text-body-large">Noch Deltares noch andere partijen betrokken bij het NHI kunnen garanderen dat de website virusvrij is of zonder fouten en/of onderbrekingen zal functioneren. De website kan te allen tijde worden gewijzigd door Deltares. Op de website alsmede op deze voorwaarden is Nederlands recht van toepassing.</p>
           </v-col>
         </v-row>
       </v-container>
     </section>
 
-    <section class="bg-blue-lighten-5">
+    <section class="bg-blue-lighten-5 text-high-emphasis">
       <v-container class="py-16">
         <v-row density="compact" justify="center">
           <v-col md="10" sm="12" xl="6">
-            <h2 class="text-h4 mb-6">Beschikbare tools</h2>
+            <h2 class="text-headline-large mb-6">Beschikbare tools</h2>
           </v-col>
         </v-row>
 
@@ -61,7 +61,7 @@
               class="tool-card mb-6"
               variant="outlined"
             >
-              <v-card-title class="text-h5 text-wrap">
+              <v-card-title class="text-headline-small text-wrap">
                 {{ tool.name }}
               </v-card-title>
 
@@ -69,7 +69,7 @@
                 {{ tool.title }}
               </v-card-subtitle>
 
-              <v-card-text>{{ tool.description }}</v-card-text>
+              <v-card-text class="text-medium-emphasis">{{ tool.description }}</v-card-text>
 
               <v-card-actions>
                 <v-btn
@@ -90,8 +90,8 @@
       <v-container class="py-16">
         <v-row density="compact" justify="center">
           <v-col md="10" sm="12" xl="6">
-            <p class="text-body-1">De Direct Online Grondwatereffect Tool (DOG tool) is mogelijk gemaakt door RWS in samenwerking met Deltares.</p>
-            <p class="text-body-1">De toolbox maakt het mogelijk om diverse ingrepen te simuleren via online interactie met de stationaire schematisatie in iMODFLOW van LHM3.4. Meer weten, neem dan contact op met <a href="mailto:deltaresdata@deltares.nl?&subject=Online modelling feedback&body=Ik heb de online modelling tool gezien en getest en ik wil graag meer weten of heb opmerkingen over deze tool.">Helpdesk Data van Deltares</a>.</p>
+            <p class="text-body-large">De Direct Online Grondwatereffect Tool (DOG tool) is mogelijk gemaakt door RWS in samenwerking met Deltares.</p>
+            <p class="text-body-large">De toolbox maakt het mogelijk om diverse ingrepen te simuleren via online interactie met de stationaire schematisatie in iMODFLOW van LHM3.4. Meer weten, neem dan contact op met <a href="mailto:deltaresdata@deltares.nl?&subject=Online modelling feedback&body=Ik heb de online modelling tool gezien en getest en ik wil graag meer weten of heb opmerkingen over deze tool.">Helpdesk Data van Deltares</a>.</p>
           </v-col>
         </v-row>
 
@@ -112,8 +112,9 @@
     <v-container>
       <v-row density="compact" justify="center">
         <v-col>
-          <span class="text-body-2">&copy; Deltares - {{ currentYear }}</span>
-          <span class="text-body-2 home-footer__rws">RWS GPO - {{ currentYear }}</span>
+          <span class="text-body-medium">&copy; Deltares - {{ currentYear }}</span>
+          {{ ' ' }}
+          <span class="text-body-medium">RWS GPO - {{ currentYear }}</span>
         </v-col>
       </v-row>
     </v-container>
@@ -157,6 +158,7 @@
 
 <style scoped>
   .tool-tiles {
+    height: 250px;
     padding-top: 12px;
     padding-bottom: 12px;
   }
@@ -187,10 +189,6 @@
   .tool-card:focus-within {
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     transform: translateY(-2px);
-  }
-
-  .home-footer__rws {
-    margin-left: 2.5rem;
   }
 
   .deltares_logo {

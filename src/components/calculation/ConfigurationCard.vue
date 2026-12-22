@@ -1,6 +1,6 @@
 <template>
   <div class="configuration-card">
-    <h3 class="text-h6 mb-2 d-flex align-center ga-1">
+    <h3 class="text-title-large mb-2 d-flex align-center ga-1">
       <v-icon icon="mdi-vector-line" />
       {{ title }}
     </h3>

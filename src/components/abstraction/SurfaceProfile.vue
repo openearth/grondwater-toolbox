@@ -1,6 +1,6 @@
 <template>
   <div v-if="profileStore.profile" class="surface-profile">
-    <h2 v-if="!hideTitle" class="text-h4">Profiel ondergrond</h2>
+    <h2 v-if="!hideTitle" class="text-headline-large">Profiel ondergrond</h2>
     <marker-placed />
     <v-divider class="mb-6" />
     <profile-chart />
