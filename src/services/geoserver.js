@@ -131,7 +131,7 @@ export function resultTileUrl ({ url, layer }) {
 
 export const waterwaysReferenceLayer = {
   id: 'waterways-reference',
-  tiles: [wmsTileUrl('vaarwegvakken:bnd_l2_d_ln')],
+  tiles: [wmsTileUrl('basisdata:bnd_poly')],
 }
 
 // Map layer of one water system ("Watersystemen" box of BRL), as in the old brl-map.
