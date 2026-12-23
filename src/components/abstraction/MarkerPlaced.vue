@@ -8,6 +8,7 @@
     >
       <template #append>
         <v-btn
+          class="text-medium-emphasis"
           icon="mdi-delete"
           title="Delete marker"
           variant="text"

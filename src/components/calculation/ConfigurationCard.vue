@@ -1,7 +1,7 @@
 <template>
   <div class="configuration-card">
-    <h3 class="text-title-large mb-2 d-flex align-center ga-1">
-      <v-icon icon="mdi-vector-line" />
+    <h3 class="configuration-card__title text-title-large mt-2 d-flex align-center ga-2">
+      <v-icon class="text-medium-emphasis" icon="mdi-vector-line" size="20" />
       {{ title }}
     </h3>
 
@@ -15,3 +15,10 @@
     title: { type: String, required: true },
   })
 </script>
+
+<style scoped>
+.configuration-card__title {
+  margin-bottom: 13px;
+  padding-top: 4px;
+}
+</style>
