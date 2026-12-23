@@ -1,5 +1,5 @@
 <template>
-  <v-app-bar class="app-header" color="primary" :height="61">
+  <v-app-bar class="app-header" color="primary">
     <v-app-bar-title>
       <router-link class="text-white text-decoration-none" :to="{ name: 'home' }">
         Direct Online Grondwatereffect Tool (DOG Tool) - 3D grondwater effectberekening van ingrepen
@@ -20,7 +20,8 @@
 <style>
   .app-header .v-toolbar-title {
     flex: 0 1 auto;
-    margin-inline-start: 14px;
+    line-height: 1.5;
+    margin-inline-start: 16px;
     min-width: 0;
   }
 

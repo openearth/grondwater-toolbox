@@ -1,0 +1,60 @@
+/* Small differences with Vuetify 2 that Vuetify settings and defaults cannot cover. */
+
+/* Disabled filled buttons were grey, not a faded version of their colour. */
+.v-btn--disabled.v-btn--variant-flat {
+  background-color: rgb(0 0 0 / 12%) !important;
+  color: rgb(0 0 0 / 26%) !important;
+  opacity: 1;
+}
+
+.v-btn--disabled.v-btn--variant-flat .v-btn__underlay,
+.v-btn--disabled.v-btn--variant-flat .v-btn__overlay {
+  display: none;
+}
+
+.v-alert {
+  margin-bottom: 16px;
+}
+
+.v-alert .v-alert__content {
+  padding-block: 0;
+}
+
+.v-alert .v-alert__prepend .v-icon {
+  font-size: 24px;
+  height: 24px;
+  width: 24px;
+}
+
+/* Links used the primary colour. */
+a:not([class]) {
+  color: rgb(var(--v-theme-primary));
+}
+
+/* Vuetify 2 list items and fields had no letter spacing and tighter lines. */
+.v-list-item-title,
+.v-list-item-subtitle {
+  letter-spacing: normal;
+  line-height: 1.2;
+}
+
+.v-list-item-title {
+  margin-bottom: 2px;
+}
+
+.v-list-item-subtitle {
+  color: rgb(var(--v-theme-on-surface), 0.6);
+  opacity: 1;
+}
+
+.v-field,
+.v-field .v-field__input,
+.v-field .v-label.v-field-label,
+.v-field .v-select__selection-text {
+  letter-spacing: normal;
+}
+
+.v-input__details {
+  min-height: 0;
+  padding-block: 2px 0;
+}
