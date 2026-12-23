@@ -1,6 +1,6 @@
 <template>
   <div class="map-opacity-control">
-    <label class="map-opacity-control__label text-body-2" for="opacity">
+    <label class="map-opacity-control__label text-body-medium" for="opacity">
       Transparantie: {{ model }}%
     </label>
 

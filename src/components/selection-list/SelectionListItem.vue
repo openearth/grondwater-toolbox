@@ -12,7 +12,7 @@
         />
       </form>
 
-      <span v-else class="flex-grow-1 text-body-1">{{ selection.name }}</span>
+      <span v-else class="flex-grow-1 text-body-large">{{ selection.name }}</span>
 
       <div v-if="selection.loading" class="pr-1">
         <v-progress-circular color="grey" indeterminate :size="26" />

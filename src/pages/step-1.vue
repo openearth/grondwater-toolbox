@@ -1,6 +1,6 @@
 <template>
   <div class="pa-4 d-flex flex-column">
-    <h2 class="text-h4">{{ toolStore.currentStep?.title }}</h2>
+    <h2 class="text-headline-large">{{ toolStore.currentStep?.title }}</h2>
 
     <v-divider class="my-6" />
 

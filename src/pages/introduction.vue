@@ -1,10 +1,10 @@
 <template>
   <div class="pa-4 d-flex flex-column">
-    <h2 class="text-h4">Introductie</h2>
+    <h2 class="text-headline-large">Introductie</h2>
 
     <v-divider class="my-6" />
 
-    <div class="text-body-1" v-html="toolStore.config.introduction" />
+    <div class="text-body-large" v-html="toolStore.config.introduction" />
 
     <v-divider class="my-6" />
 

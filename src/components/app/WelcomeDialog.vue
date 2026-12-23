@@ -1,7 +1,7 @@
 <template>
   <v-dialog max-width="640" :model-value="!appStore.termsAndConditionsAccepted" persistent>
     <v-card>
-      <v-card-title class="text-h5 mb-2">
+      <v-card-title class="text-headline-small mb-2">
         Grondwater Toolbox
       </v-card-title>
 
@@ -11,7 +11,7 @@
       </div>
 
       <v-card-text>
-        <div class="text-body-2" v-html="legalHtml" />
+        <div class="text-body-medium" v-html="legalHtml" />
 
         <v-checkbox
           v-model="accepted"

@@ -6,7 +6,7 @@
 
     <template v-else>
       <v-alert
-        class="py-1 text-body-2"
+        class="py-1 text-body-medium"
         density="compact"
         type="info"
         variant="outlined"

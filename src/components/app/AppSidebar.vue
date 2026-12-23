@@ -1,5 +1,5 @@
 <template>
-  <v-navigation-drawer class="pa-2" permanent :width="580">
+  <v-navigation-drawer border="e" class="pa-2" permanent :width="580">
     <v-row class="fill-height" density="compact">
       <v-col :cols="12">
         <sidebar-progress v-if="route.meta.step" class="px-4" />
@@ -30,6 +30,15 @@
 </script>
 
 <style>
+  /* Vuetify 2 reset headings and gave paragraphs a bottom margin. */
+  .v-navigation-drawer :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+  }
+
+  .v-navigation-drawer p {
+    margin: 0 0 16px;
+  }
+
   .slide-left-enter-active,
   .slide-left-leave-active,
   .slide-right-enter-active,

@@ -43,7 +43,7 @@
   </div>
 
   <div v-else class="tool-maps tool-maps--empty">
-    <h3 class="text-h5">Map nog niet beschikbaar.</h3>
+    <h3 class="text-headline-small">Map nog niet beschikbaar.</h3>
   </div>
 </template>
 

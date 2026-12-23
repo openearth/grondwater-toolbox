@@ -20,6 +20,8 @@
 <style>
   .app-header .v-toolbar-title {
     flex: 0 1 auto;
+    line-height: 1.5;
+    margin-inline-start: 16px;
     min-width: 0;
   }
 

@@ -1,6 +1,6 @@
 <template>
   <div class="pa-4">
-    <div class="text-body-1" v-html="legalHtml" />
+    <div class="text-body-large" v-html="legalHtml" />
   </div>
 </template>
 

@@ -20,7 +20,7 @@
     </template>
 
     <template #title="{ item }">
-      <span class="text-body-1">{{ capitalize(item.name) }}</span>
+      <span class="text-body-large">{{ capitalize(item.name) }}</span>
     </template>
   </v-treeview>
 </template>

@@ -1,6 +1,6 @@
 <template>
   <div class="pa-4 d-flex flex-column">
-    <h2 class="text-h4">Resultaat</h2>
+    <h2 class="text-headline-large">Resultaat</h2>
 
     <v-divider class="my-6" />
 
@@ -9,7 +9,7 @@
     <template v-if="drainageStore.drainageSum">
       <v-divider class="my-6" />
 
-      <p class="text-h6">
+      <p class="text-title-large">
         Totaal drainage veranderingen: <code>{{ Number(drainageStore.drainageSum).toFixed(2) }} (m3/dag)</code>
       </p>
     </template>

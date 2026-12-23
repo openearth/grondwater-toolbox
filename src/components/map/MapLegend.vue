@@ -1,6 +1,6 @@
 <template>
   <div class="map-legend">
-    <p class="text-body-2">Legenda</p>
+    <p class="text-body-medium">Legenda</p>
     <img alt="Legend image" :src="legendUrl({ url, layer })">
   </div>
 </template>
